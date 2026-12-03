@@ -56,3 +56,59 @@
 - 仍存疑：LLM 是非題在第一個 30 秒窗（只有前奏：鋼琴＋很輕的掃刷，還沒有低音與小號）回答低音提琴、鼓、刷子「沒有」，這是預期的；Essentia 小號只有 0.07（report.md 已記錄它抓不到小號）。整體低頻 60–250 Hz 占 52%、頻譜重心 388 Hz，沒有超過門檻，但偏暗、偏厚，建議人耳確認。
 
 → 定稿：`_render/music/final/`（mix.wav、stems/、final_review.json、review.md、render_report.json、當次 MIDI 與混音設定）。`arrangement/sections.json` 已用 `jazz_arrange.py finalize` 校正（總長＝實際混音長度；量到的小號第一個音 24.946 s，段落起點 24.828 s，差距就是刻意的 lay-back）。
+
+---
+
+# v2（2026-12-03）：鼓刷音色、ghost note、play outside
+
+使用者聽完 v1 的回饋：
+- 鼓刷聽起來像軍樂小鼓。可以小聲一點，但音色要像 jazz trio 的鼓刷。
+- 鋼琴、bass、鼓太死板沉悶，要加 ghost note 讓音樂流動。
+- 和聲與即興偶爾 play outside，增加張力。
+
+**v1 保留**：MIDI 等檔案在 `arrangement/v1/`，渲染在 `_render/music/final_v1/`。用 `jazz_arrange.V1_PARAMS` 重建仍逐位元組相同，有測試守住。
+
+## 鼓刷音色
+- **v1 的 bug**：定稿的 `brush_jazz.sfz` 只對應 key 24，key 25 的 98 個掃刷完全沒聲音，所以刷點顯得突出。
+- **軍樂味的來源**：量測不是刷點起音太尖（v1 是 25.7 ms，反而偏慢），而是刷點後面 3–8 kHz 的響弦嗡鳴拖了 336 ms。
+- **換成** `sound/sfz/brush_v2_unruly.sfz`（Karoryfer Unruly Drums 14 吋小鼓，CC0，只用 top 麥克風）：
+  - 嗡鳴縮到 68 ms，3–8 kHz 能量少約 4 倍。
+  - 新增 key 37 當 ghost 刷點。
+  - 產生腳本與 A/B 比較：`sound/make_brush_v2.py`。
+- **CLAP 和 LLM 在這題沒有鑑別力**：拿「棒子小鼓」當對照組，它們也判成鼓刷。所以「像不像鼓刷」目前只有頻譜量測可以參考，要靠人耳確認。
+
+## 編曲（`jazz_arrange.py` 的 `V2_DEFAULTS`，預設開啟）
+- **Ghost note**
+  - 鼓：反拍的 ghost 刷點、進下一小節前的三連音 drag，力度 9–17。
+  - Bass：小節尾的悶音（dead note），或三連音 rake 滑進下一個強拍。
+  - 鋼琴：伴奏在反拍輕輕重擊 voicing 頂端兩音；獨奏的反拍放輕，並加半音倚音。
+- **Play outside**
+  - 和聲：只在沒有小號旋律的段落（鋼琴獨奏、過門）。side-slip 是先放半音上方的同性質和弦，再回原和弦；chromatic approach 是第 3 拍換成目標和弦半音上方的屬七。
+  - 鋼琴獨奏：「流動」小節的右手整句平移半音，下一小節落回和弦音，形成張力到解決。
+  - 小號換氣空檔的鋼琴短句：除了最後一音，整句平移半音。
+  - 伴奏：2& 先放一個半音上方的平行 voicing，再解決到下一小節的和弦。
+  - 小號主旋律完全不動，有測試確認。
+
+## AI 試聽
+| 輪 | 改動 | 結果 |
+|---|---|---|
+| r1 | 換 unruly 鼓刷，gain −5 | 鼓刷反而比 v1 大 3 dB（key 25 修好後掃刷多了一倍）；節拍 CV 0.31 |
+| r2 | 鼓刷 gain −10 | 鼓刷 −2 dB；CV 0.30；「drum machine」誤報消失；Discogs 判 Post Bop |
+| 消融 | 鼓、bass、鋼琴的 ghost 各關掉一種 | CV 0.25–0.31，都不是主因 |
+| 分段 | 逐段數倍速拍點與空檔 | 曲身只有鋼琴獨奏 2 個半拍（曲身 CV 0.085）；主因是尾聲漸慢只剩掃刷，出現 4 個 3–4 秒的拍點空檔 |
+| r3（定稿） | 尾聲只有掃刷的小節，力度 ×1.6 | 見下 |
+
+**r3 定稿數字**
+- 58 BPM。
+- 小號 F1 0.99，漏 0、錯 0。
+- CLAP 目標 0.463 對反例 0.123。
+- PQ 7.84，Discogs 判 Jazz—Post Bop，情緒前 8 名含 relaxing、melodic、romantic、emotional。
+- 鼓刷 RMS −58.0 dB，比 v1 小 1.4 dB；其他分軌與 v1 差在 ±0.5 dB 內。
+- 沒有「不符之處」。
+
+**仍然存在**：全曲 CV 0.25。尾聲漸慢到每分鐘 40 多拍時，追蹤器改成一小節只抓一拍，在 280–300 秒仍有 4 個約 3–4 秒的空檔。這是量測在極慢漸慢段的限制，音樂本身的拍子沒變，所以不再追。
+
+**要人耳確認**
+- 鼓刷像不像爵士鼓刷，量測給不出答案。
+- ghost note 夠不夠「流動」，會不會太忙。
+- outside 段落的張力是否恰當。

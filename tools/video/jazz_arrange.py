@@ -65,10 +65,14 @@ DEFAULT_PARAMS: dict = {
               "solo_vel": [50, 66], "solo_range": [65, 86], "pedal": True},
     "bass": {"vel_down": 80, "vel_other": 66, "p_approach": 0.55, "p_one": 0.15, "p_slide": 0.10,
              "range": [31, 50]},
-    "drums": {"sweep_vel": 62, "tap_vel": 38, "ghost_vel": 20, "p_ghost": 0.2, "hat_vel": 36,
+    "drums": {"sweep_vel": 54, "tap_vel": 38, "ghost_vel": 20, "p_ghost": 0.2, "hat_vel": 36,
               "ride_vel": 34, "jitter": 0.012},
     "rit": {"start_bar_src": 81, "to_bpm": 50.0, "coda_bpm": 47.0, "last_bpm": 40.0},
+    "v2": {"enabled": True},        # ghost note＋play outside（見 V2_DEFAULTS）；v1 定稿見 V1_PARAMS
 }
+
+# v1 定稿（2026-09-29，arrangement/v1/）的參數：關掉 v2、掃刷力度回到 62。用它重建出來的 MIDI 與 v1 逐位元組相同。
+V1_PARAMS: dict = {"v2": {"enabled": False}, "drums": {"sweep_vel": 62}}
 
 
 # ───────────────────────── 基本型別 ─────────────────────────
@@ -1020,6 +1024,223 @@ def drums(bars: list[BarInfo], mode_of: dict[int, str], rng: random.Random, P: d
     return brush, hat
 
 
+# ───────────────────────── v2：ghost note 與 play outside ─────────────────────────
+# 全部由 P["v2"] 控制、預設關閉，並使用獨立亂數串流（seed+20 起），所以 v1 定稿的 MIDI 逐位元組不變。
+
+KEY_GHOST = 37      # 刷子極輕的 ghost 刷點（brush SFZ 須有這個鍵）
+
+V2_DEFAULTS: dict = {
+    "enabled": False,
+    # 鼓：反拍（swing 八分音）ghost 刷點、進下一小節前的三連音 drag
+    "drum_p_off": 0.32, "drum_vel": [9, 17], "drum_p_drag": 0.16,
+    # 低音：小節尾的 ghost／dead note 與三連音 rake 進下一個強拍
+    "bass_p": 0.45, "bass_vel": [26, 36],
+    # 鋼琴伴奏：反拍上很輕的 voicing 頂端重擊（Evans 式「呼吸」），獨奏右手反拍放輕＋半音 ghost 倚音
+    "piano_comp_p": 0.4, "piano_ghost_vel": [20, 28], "solo_offbeat_drop": 12, "solo_p_grace": 0.18,
+    # play outside
+    "outside_sections": ["piano_solo", "link"],     # 這些段落沒有小號旋律，可以動和聲
+    "harm_p_slip": 0.3,          # 整小節單一和弦 → 前一拍先放半音上方的同性質和弦（side-slip），再回家
+    "harm_p_approach": 0.25,     # 第 3 拍換成下一個和弦半音上方的屬七（chromatic approach）
+    "solo_p_slip": 0.45,         # 鋼琴獨奏「流動」小節整句平移半音（下一小節落回和弦音＝張力→解決）
+    "fill_p_slip": 0.4,          # 小號換氣空檔的鋼琴短句：除最後一音外平移半音
+    "comp_p_plane": 0.1,         # 伴奏在 2& 先放一個半音上方的平行 voicing，再解決到下一小節的和弦
+    # 鼓刷整體調小之後，尾聲只剩掃刷的小節要補回力度，否則漸慢處節拍會斷（量測到 3–4 秒的拍點空檔）
+    "coda_sweep_boost": 1.6,
+}
+
+
+def v2_params(P: dict) -> dict:
+    g = dict(V2_DEFAULTS)
+    g.update(P.get("v2") or {})
+    return g
+
+
+def _trim_mono(part: list[Note], t: float, gap: float = 0.03) -> None:
+    """單音聲部插入新音前：把在 t 還在響的音截短到 t 之前。"""
+    for n in part:
+        if n.start < t - 1e-6 < n.end:
+            n.dur = max(0.05, t - n.start - gap)
+
+
+def outside_harmony(bars: list[BarInfo], G: dict, rng: random.Random) -> list[dict]:
+    """在沒有小號旋律的段落做 side-slip 與 chromatic approach；回傳改動紀錄。"""
+    log = []
+    secs = set(G["outside_sections"])
+    for bi, b in enumerate(bars):
+        if b.section not in secs or len(b.chords) != 1 or bi + 1 >= len(bars):
+            continue
+        c = b.chords[0]
+        nb = bars[bi + 1]
+        r = rng.random()
+        if r < G["harm_p_slip"] and c.qual in ("maj7", "69", "m7", "m6", "dom", "maj7#11"):
+            up = Chord((c.root + 1) % 12, c.qual, (c.bass + 1) % 12, c.start, 1.0)
+            home = Chord(c.root, c.qual, c.bass, c.start + 1, 2.0)
+            b.chords = [up, home]
+            log.append({"bar": b.index, "type": "slip", "chords": [up.name(), home.name()]})
+        elif r < G["harm_p_slip"] + G["harm_p_approach"] and nb.chords:
+            tgt = nb.chords[0]
+            appr = Chord((tgt.root + 1) % 12, "dom", (tgt.root + 1) % 12, c.start + 2, 1.0)
+            c.dur = 2.0
+            b.chords = [c, appr]
+            log.append({"bar": b.index, "type": "approach", "chords": [c.name(), appr.name()]})
+    flat = [c for b in bars for c in b.chords]
+    for i, c in enumerate(flat):
+        c.dur = (flat[i + 1].start - c.start) if i + 1 < len(flat) else 6.0
+    return log
+
+
+def drum_ghosts(brush: list[Note], bars: list[BarInfo], mode_of: dict[int, str], G: dict, rng: random.Random,
+                swing: float) -> None:
+    taken = {round(n.q_start if n.q_start is not None else n.start, 2) for n in brush if n.pitch == KEY_TAP}
+    for bi, b in enumerate(bars):
+        mode = mode_of.get(bi, "brush")
+        if mode not in ("brush", "ride", "light"):
+            continue
+        k = 0.6 if mode == "light" else 1.0
+        for beat in range(3):
+            t = b.start + beat + swing
+            if round(t, 2) in taken or rng.random() >= G["drum_p_off"] * k:
+                continue
+            brush.append(Note(t + rng.gauss(0, 0.012), 0.2, KEY_GHOST, rng.randint(*G["drum_vel"]), "ghost",
+                              t, 1 - swing, "ghost"))
+        if bi + 1 < len(bars) and mode_of.get(bi + 1, "brush") in ("brush", "ride", "light") \
+                and rng.random() < G["drum_p_drag"] * k:
+            for o in (2 + 1 / 3, 2 + 2 / 3):
+                t = b.start + o
+                brush.append(Note(t + rng.gauss(0, 0.01), 0.15, KEY_GHOST, rng.randint(*G["drum_vel"]) + 2, "ghost",
+                                  t, 1 / 3, "ghost"))
+
+
+def bass_ghosts(bass: list[Note], bars: list[BarInfo], mode_of: dict[int, str], G: dict, rng: random.Random,
+                swing: float, rng_range: tuple[int, int]) -> None:
+    lo, hi = rng_range
+    starts = {round(n.q_start, 3): n for n in bass if n.q_start is not None and not n.tag}
+    for bi, b in enumerate(bars[:-1]):
+        if mode_of.get(bi) not in ("two", "walk") or mode_of.get(bi + 1) not in ("two", "walk"):
+            continue
+        nb = bars[bi + 1]
+        tgt = starts.get(round(nb.start, 3))
+        if tgt is None or rng.random() >= G["bass_p"]:
+            continue
+        if any(b.start + 2.05 < (n.q_start if n.q_start is not None else n.start) < nb.start - 0.05 for n in bass):
+            continue        # 這小節已經有 2& 的接近音或三連音 skip，不再疊 ghost
+        v = rng.randint(*G["bass_vel"])
+        if rng.random() < 0.5:      # dead note：前一個音的位置輕輕再撥一下（悶音）
+            prev = max((n for n in bass if n.start < b.start + 2 + swing - 0.05), key=lambda n: n.start, default=None)
+            if prev is None:
+                continue
+            t = b.start + 2 + swing
+            _trim_mono(bass, t)
+            bass.append(Note(t + rng.gauss(0.01, 0.006), 0.16, prev.pitch, v, "ghost", t, 1 - swing, "ghost"))
+        else:                       # 三連音 rake：半音上方／下方兩個 ghost 滑進目標
+            d = rng.choice([-1, 1])
+            t1, t2 = b.start + 2 + 1 / 3, b.start + 2 + 2 / 3
+            _trim_mono(bass, t1)
+            p1 = max(lo, min(hi, tgt.pitch + 2 * d))
+            p2 = max(lo, min(hi, tgt.pitch + d))
+            bass.append(Note(t1 + 0.01, 0.28, p1, v, "ghost", t1, 1 / 3, "ghost"))
+            bass.append(Note(t2 + 0.01, 0.28, p2, v + 3, "ghost", t2, 1 / 3, "ghost"))
+
+
+def piano_comp_ghosts(piano: list[Note], bars: list[BarInfo], G: dict, rng: random.Random, swing: float) -> None:
+    onsets = sorted({round(n.q_start if n.q_start is not None else n.start, 3) for n in piano})
+    for b in bars:
+        if rng.random() >= G["piano_comp_p"]:
+            continue
+        slots = [b.start + k + swing for k in range(3)]
+        slots = [t for t in slots if all(abs(t - o) > 0.35 for o in onsets)]
+        if not slots:
+            continue
+        t = rng.choice(slots)
+        sounding = [n for n in piano if n.start <= t < n.end and n.pitch < 74 and n.tag in ("", "antic", "inner")]
+        if len(sounding) < 2:
+            continue
+        top = sorted({n.pitch for n in sounding})[-2:]
+        v = rng.randint(*G["piano_ghost_vel"])
+        for j, p in enumerate(top):
+            piano.append(Note(t + j * 0.01 + rng.gauss(0, 0.008), 0.22, p, v, "ghost", t, 1 - swing, "ghost"))
+
+
+def piano_plane(piano: list[Note], bars: list[BarInfo], G: dict, rng: random.Random, swing: float) -> int:
+    """伴奏的半音平行 voicing：2& 先放下一個和弦的 voicing 往上半音，下一小節第 1 拍才落回原和弦。"""
+    n_done = 0
+    onsets = {round(n.q_start if n.q_start is not None else n.start, 3) for n in piano}
+    for bi, b in enumerate(bars[:-1]):
+        nb = bars[bi + 1]
+        if nb.section != b.section or rng.random() >= G["comp_p_plane"]:
+            continue
+        t = b.start + 2 + swing
+        if any(abs(t - o) < 0.3 for o in onsets):
+            continue
+        target = [n for n in piano if abs((n.q_start or n.start) - nb.start) < 0.05 and n.pitch < 74 and not n.tag]
+        if len(target) < 3:
+            continue
+        v = min(n.vel for n in target) - 4
+        for j, n in enumerate(sorted(target, key=lambda n: n.pitch)):
+            piano.append(Note(t + j * 0.012, nb.start - t - 0.06, n.pitch + 1, v, "outside", t, nb.start - t))
+        n_done += 1
+    return n_done
+
+
+def _solo_rh(solo: list[Note]) -> list[Note]:
+    """鋼琴獨奏的右手：左手是同一 q_start 的 ≥3 音和弦塊，右手是單音線。"""
+    from collections import Counter
+    cnt = Counter(round(n.q_start, 3) for n in solo if n.q_start is not None)
+    return [n for n in solo if n.q_start is None or cnt[round(n.q_start, 3)] < 3]
+
+
+def solo_outside(solo: list[Note], bars: list[BarInfo], G: dict, rng: random.Random, lo: int) -> list[int]:
+    """鋼琴獨奏：「流動」小節（偶數小節、非第一小節）右手整句平移半音；下一小節的落地音仍是和弦音。"""
+    slipped = []
+    for bi, b in enumerate(bars):
+        if bi == 0 or bi % 2 == 1 or bi + 1 >= len(bars) or rng.random() >= G["solo_p_slip"]:
+            continue
+        rh = [n for n in _solo_rh(solo) if b.start - 1e-6 <= (n.q_start if n.q_start is not None else n.start) < b.start + 3]
+        if len(rh) < 3:
+            continue
+        d = rng.choice([1, -1])
+        for n in rh:
+            n.pitch += d
+            n.tag = "outside"
+        slipped.append(b.index)
+    return slipped
+
+
+def solo_ghosts(solo: list[Note], G: dict, rng: random.Random, lo: int) -> None:
+    rh = sorted(_solo_rh(solo), key=lambda n: n.start)
+    for n in rh:
+        q = n.q_start if n.q_start is not None else n.start
+        if 0.45 <= (q % 1.0) <= 0.8 and n.dur < 0.6:
+            n.vel = max(18, n.vel - G["solo_offbeat_drop"])
+            n.mark = n.mark or "ghost"
+    adds = []
+    for n in rh:
+        q = n.q_start if n.q_start is not None else n.start
+        if abs(q - round(q)) < 1e-6 and rng.random() < G["solo_p_grace"]:
+            g = n.pitch + rng.choice([-1, 1])
+            adds.append(Note(n.start - 0.09, 0.08, g, max(18, n.vel - 18), "grace", q - 0.09, 0.0, "ghost"))
+    solo += adds
+
+
+def fill_outside(fills: list[Note], G: dict, rng: random.Random) -> int:
+    """鋼琴回應短句：除了最後一音之外整句平移半音（最後一音本來就落在和弦音上＝解決）。"""
+    groups: list[list[Note]] = []
+    for n in sorted(fills, key=lambda n: n.start):
+        if groups and n.start - groups[-1][-1].end < 0.3:
+            groups[-1].append(n)
+        else:
+            groups.append([n])
+    k = 0
+    for g in groups:
+        if len(g) >= 3 and rng.random() < G["fill_p_slip"]:
+            d = rng.choice([1, -1])
+            for n in g[:-1]:
+                n.pitch += d
+                n.tag = "outside"
+            k += 1
+    return k
+
+
 # ───────────────────────── 組裝 ─────────────────────────
 
 def dedupe_overlaps(notes: list[Note], gap: float = 0.01, keys_ok: tuple[int, ...] = ()) -> list[Note]:
@@ -1071,6 +1292,12 @@ def build(seed: int = 7, params: dict | None = None, score_dir: Path | None = No
     bars = plan_bars(harm)
     reharm(bars, harm, random.Random(seed + 1))
     swing = P["swing"]
+    G = v2_params(P)
+    v2_log: dict = {"enabled": bool(G["enabled"])}
+    if G["enabled"]:
+        v2_log["harmony"] = outside_harmony(bars, G, random.Random(seed + 20))
+        rng_g = random.Random(seed + 21)
+        v2_log.update(fill_slips=0, comp_planes=0, solo_slips=[])
     sec_bars = {s["name"]: [b for b in bars if b.section == s["name"]] for s in PLAN}
     final_hold = 7.0
 
@@ -1106,11 +1333,19 @@ def build(seed: int = 7, params: dict | None = None, score_dir: Path | None = No
             piano += piano_intro(bs, rng_p)
         elif mode == "comp":
             ns, _ = piano_comp(bs, rng_p, P, swing)
-            piano += ns
             gaps = trumpet_gaps([n for n in trumpet if not n.tag], bs[0].start, bs[-1].start + 3)
-            piano += piano_fills(gaps, bars, rng_p, P, swing)
+            fills = piano_fills(gaps, bars, rng_p, P, swing)
+            if G["enabled"]:
+                v2_log["comp_planes"] += piano_plane(ns, bs, G, rng_g, swing)
+                piano_comp_ghosts(ns, bs, G, rng_g, swing)
+                v2_log["fill_slips"] += fill_outside(fills, G, rng_g)
+            piano += ns + fills
         elif mode == "solo":
-            piano += piano_solo(bs, rng_p, P, swing)
+            solo = piano_solo(bs, rng_p, P, swing)
+            if G["enabled"]:
+                v2_log["solo_slips"] += solo_outside(solo, bs, G, rng_g, P["piano"]["solo_range"][0])
+                solo_ghosts(solo, G, rng_g, P["piano"]["solo_range"][0])
+            piano += solo
         elif mode == "melody":
             piano += piano_melody_section(bs, mel, rng_p)
         elif mode == "coda":
@@ -1132,6 +1367,8 @@ def build(seed: int = 7, params: dict | None = None, score_dir: Path | None = No
             m = "pedal" if (b.src or 0) >= 84 else "two"
         bass_mode[i] = m
     bass = bass_line(bars, bass_mode, random.Random(seed + 4), P, swing, final_hold)
+    if G["enabled"]:
+        bass_ghosts(bass, bars, bass_mode, G, random.Random(seed + 22), swing, tuple(P["bass"]["range"]))
 
     # 鼓
     drum_mode: dict[int, str] = {}
@@ -1145,6 +1382,13 @@ def build(seed: int = 7, params: dict | None = None, score_dir: Path | None = No
                                                     ("sweep_soft" if (b.src or 0) <= 88 else "fermata"))
         drum_mode[i] = m
     brush, hat = drums(bars, drum_mode, random.Random(seed + 5), P, swing)
+    if G["enabled"]:
+        drum_ghosts(brush, bars, drum_mode, G, random.Random(seed + 23), swing)
+        sweep_only = {bars[i].index for i, m in drum_mode.items() if m in ("sweep", "sweep_soft", "fermata")
+                      and bars[i].section == "coda"}
+        for n in brush:
+            if n.pitch in (KEY_SWEEP, KEY_SWEEP2) and int((n.q_start or n.start) // BEATS_PER_BAR) + 1 in sweep_only:
+                n.vel = min(110, int(round(n.vel * G["coda_sweep_boost"])))
 
     # 寫入 MIDI
     mb = jr.MidiBuilder(bpm=P["bpm"], time_sig=(3, 4))
@@ -1167,7 +1411,8 @@ def build(seed: int = 7, params: dict | None = None, score_dir: Path | None = No
     end_beat = bars[-1].start + final_hold + 1.0
     mb.cc("piano", end_beat - 0.3, 64, 0, 1)      # 最後放踏板（否則取樣器會一直延音）
     mb.end(end_beat)
-    return {"builder": mb, "bars": bars, "parts": parts, "params": P, "seed": seed, "end_beat": end_beat}
+    return {"builder": mb, "bars": bars, "parts": parts, "params": P, "seed": seed, "end_beat": end_beat,
+            "v2": v2_log}
 
 
 def clean_events(res: dict) -> dict:
@@ -1231,6 +1476,8 @@ def write_outputs(res: dict, out_dir: Path) -> dict:
     meta = {"seed": res["seed"], "params": res["params"], "total_s": secs[-1]["end_s"],
             "midi": "kalliwoda_ballad.mid", "note": "秒數來自 MIDI tempo map；finalize 後以實際渲染長度校正",
             "credits": CREDITS, "sections": secs}
+    if res.get("v2", {}).get("enabled"):
+        meta["v2"] = res["v2"]
     (out_dir / "sections.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
     (out_dir / "leadsheet.json").write_text(json.dumps(leadsheet(res), ensure_ascii=False, indent=1), encoding="utf-8")
     return meta
@@ -1241,7 +1488,7 @@ CREDITS = {
     "work": "Johann Wenzel Kalliwoda: Oboe Concertino Op.110, II. Romanze（公有領域）",
     "score_sources": ["IMSLP Alex'Not 打譜（CC BY-SA 4.0）", "Schott 初版（公有領域）"],
     "samples": ["Salamander Grand Piano V3 by Alexander Holm（CC-BY 3.0）", "VSCO-2-CE（CC0）",
-                "Karoryfer Sneakybass / Frankensnare（CC0）", "Virtuosity Drums（CC0）"],
+                "Karoryfer Sneakybass / Frankensnare / Unruly Drums（CC0）", "Virtuosity Drums（CC0）"],
 }
 
 

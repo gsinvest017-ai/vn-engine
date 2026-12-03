@@ -57,7 +57,7 @@
    ]
   },
   "drums": {
-   "sweep_vel": 62,
+   "sweep_vel": 54,
    "tap_vel": 38,
    "ghost_vel": 20,
    "p_ghost": 0.2,
@@ -70,9 +70,12 @@
    "to_bpm": 50.0,
    "coda_bpm": 47.0,
    "last_bpm": 40.0
+  },
+  "v2": {
+   "enabled": true
   }
  },
- "total_s": 312.664,
+ "total_s": 312.641,
  "midi": "kalliwoda_ballad.mid",
  "note": "秒數：各段起點來自 MIDI tempo map（渲染從 0 秒開始、無位移）；最後一段終點＝實際混音長度",
  "credits": {
@@ -85,7 +88,7 @@
   "samples": [
    "Salamander Grand Piano V3 by Alexander Holm（CC-BY 3.0）",
    "VSCO-2-CE（CC0）",
-   "Karoryfer Sneakybass / Frankensnare（CC0）",
+   "Karoryfer Sneakybass / Frankensnare / Unruly Drums（CC0）",
    "Virtuosity Drums（CC0）"
   ]
  },
@@ -340,7 +343,7 @@
    "name": "coda",
    "label": "尾聲（漸慢、下屬變格、延長和弦）",
    "start_s": 257.586,
-   "end_s": 312.664,
+   "end_s": 312.641,
    "bars": [
     84,
     96
@@ -371,8 +374,76 @@
    ]
   }
  ],
- "mix_lufs": -16.0,
- "mix_true_peak_dbtp": -1.15,
+ "v2": {
+  "enabled": true,
+  "harmony": [
+   {
+    "bar": 40,
+    "type": "slip",
+    "chords": [
+     "Emaj9",
+     "Ebmaj9"
+    ]
+   },
+   {
+    "bar": 41,
+    "type": "slip",
+    "chords": [
+     "Amaj7(#11)",
+     "Abmaj7(#11)"
+    ]
+   },
+   {
+    "bar": 44,
+    "type": "approach",
+    "chords": [
+     "Ebmaj9",
+     "B13"
+    ]
+   },
+   {
+    "bar": 45,
+    "type": "approach",
+    "chords": [
+     "Bb13",
+     "E13"
+    ]
+   },
+   {
+    "bar": 50,
+    "type": "slip",
+    "chords": [
+     "B13",
+     "Bb13"
+    ]
+   },
+   {
+    "bar": 69,
+    "type": "approach",
+    "chords": [
+     "Gbdim7",
+     "B13"
+    ]
+   },
+   {
+    "bar": 70,
+    "type": "slip",
+    "chords": [
+     "B13",
+     "Bb13"
+    ]
+   }
+  ],
+  "fill_slips": 0,
+  "comp_planes": 2,
+  "solo_slips": [
+   38,
+   40,
+   44
+  ]
+ },
+ "mix_lufs": -16.01,
+ "mix_true_peak_dbtp": -1.17,
  "check_trumpet_first_onset_s": {
   "measured": 24.946,
   "section_start": 24.828

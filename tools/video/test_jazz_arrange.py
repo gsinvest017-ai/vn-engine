@@ -120,6 +120,13 @@ def built():
     return ja.build(seed=7)
 
 
+@pytest.fixture(scope="module")
+def built_v1():
+    if not HAVE_SCORE:
+        pytest.skip("缺 score/solo_romanze.mid 或 harmony.json")
+    return ja.build(seed=7, params=ja.V1_PARAMS)
+
+
 def test_build_structure_and_length(built, tmp_path):
     meta = ja.write_outputs(built, tmp_path)
     secs = meta["sections"]
@@ -191,6 +198,15 @@ def test_clean_events_do_not_change_midi(built, tmp_path):
         pytest.skip("缺定稿 MIDI")
     built["builder"].save(tmp_path / "x.mid")
     assert (tmp_path / "x.mid").read_bytes() == final.read_bytes()
+
+
+def test_v1_still_reproducible(built_v1, tmp_path):
+    """v2 的功能全部走獨立亂數串流：用 V1_PARAMS 重建，必須與 v1 定稿（arrangement/v1/）逐位元組相同。"""
+    v1 = ja.PROJ / "arrangement" / "v1" / "kalliwoda_ballad.mid"
+    if not v1.exists():
+        pytest.skip("缺 v1 定稿 MIDI")
+    built_v1["builder"].save(tmp_path / "v1.mid")
+    assert (tmp_path / "v1.mid").read_bytes() == v1.read_bytes()
 
 
 def test_trumpet_laid_back_on_average(built):
@@ -288,3 +304,64 @@ def test_peak_eq_and_bad_type():
     assert np.allclose(sos[0, :3], sos[0, 3:])          # 0 dB → 直通
     with pytest.raises(ValueError):
         jr.biquad("notch", 1000, 3.0)
+
+
+# ───────── v2：ghost note 與 play outside ─────────
+
+@pytest.fixture(scope="module")
+def built_v2(built):
+    return built            # 預設參數就是 v2
+
+
+def test_v1_params_turn_v2_off(built_v1):
+    assert built_v1["v2"] == {"enabled": False}
+    assert not any(n.pitch == ja.KEY_GHOST for n in built_v1["parts"]["brush"])
+
+
+def test_v2_adds_soft_ghosts_to_piano_bass_drums(built_v2):
+    for part in ("piano", "bass", "brush"):
+        g = [n for n in built_v2["parts"][part] if n.mark == "ghost"]
+        assert len(g) >= 20, part
+        normal = [n.vel for n in built_v2["parts"][part] if n.mark != "ghost" and n.tag != "slide"]
+        assert np.median([n.vel for n in g]) < np.median(normal) - 10, part
+    dg = [n for n in built_v2["parts"]["brush"] if n.tag == "ghost"]
+    assert all(n.pitch == ja.KEY_GHOST and n.vel <= 25 for n in dg)
+
+
+def test_v2_bass_stays_monophonic_and_in_range(built_v2):
+    bass = sorted(built_v2["parts"]["bass"], key=lambda n: n.start)
+    lo, hi = ja.DEFAULT_PARAMS["bass"]["range"]
+    assert all(lo - 1 <= n.pitch <= hi for n in bass)
+    # 只看 ghost 有關的重疊（v1 本來就有人性化抖動造成的 ≤0.05 拍微小重疊）
+    over = [(a, b) for a, b in zip(bass, bass[1:])
+            if "ghost" in (a.mark, b.mark) and a.tag != "slide" and a.end > b.start + 0.05]
+    assert not over, over[:3]
+
+
+def test_v2_outside_only_where_no_trumpet_melody_for_harmony(built_v2):
+    log = built_v2["v2"]["harmony"]
+    assert log
+    secs = {b.index: b.section for b in built_v2["bars"]}
+    assert all(secs[e["bar"]] in ja.V2_DEFAULTS["outside_sections"] for e in log)
+    assert built_v2["v2"]["solo_slips"]
+
+
+def test_v2_trumpet_melody_untouched(built_v1, built_v2):
+    a = [(n.start, n.pitch) for n in built_v1["parts"]["trumpet"]]
+    b = [(n.start, n.pitch) for n in built_v2["parts"]["trumpet"]]
+    assert a == b
+
+
+def test_v2_solo_slips_resolve_inside(built_v2):
+    """平移半音的獨奏小節，下一小節第一個右手音要回到和弦音／延伸音（張力→解決）。"""
+    bars = {b.index: b for b in built_v2["bars"]}
+    rh = ja._solo_rh([n for n in built_v2["parts"]["piano"]
+                      if any(b.section == "piano_solo" and b.start <= n.start < b.start + 3 for b in bars.values())])
+    for bi in built_v2["v2"]["solo_slips"]:
+        nb = bars[bi + 1]
+        first = min((n for n in rh if nb.start - 0.1 <= (n.q_start or n.start) < nb.start + 3 and n.tag != "outside"
+                     and n.tag != "grace"), key=lambda n: n.start, default=None)
+        assert first is not None
+        ch = ja.chord_at(built_v2["bars"], first.q_start or first.start)
+        ok = {(ch.root + s) % 12 for s in ja.QUAL_SCALE[ch.qual] + ja.QUAL_TENSIONS[ch.qual]}
+        assert first.pitch % 12 in ok, (bi, first, ch.name())

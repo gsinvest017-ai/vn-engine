@@ -98,7 +98,7 @@ CREDIT_CARD_2 = [
     ("SAMPLED INSTRUMENTS", "r", 26, 0.6, 18),
     ("Salamander Grand Piano V3 by Alexander Holm (CC-BY 3.0)", "r", 30, 0.92, 8),
     ("VSCO-2-CE (CC0)", "r", 30, 0.92, 8),
-    ("Karoryfer Sneakybass · Frankensnare (CC0)", "r", 30, 0.92, 8),
+    ("Karoryfer Sneakybass · Frankensnare · Unruly Drums (CC0)", "r", 30, 0.92, 8),
     ("Virtuosity Drums (CC0)", "r", 30, 0.92, 30),
     ("PICTURE", "r", 26, 0.6, 18),
     ("AI-generated footage — no real persons or faces depicted", "i", 28, 0.85, 30),
@@ -111,7 +111,7 @@ CARD_FADE = 1.5
 # 署名必備字串（測試用：共同背景列出的每一項都要出現在卡片上）
 REQUIRED_CREDITS = ["Kalliwoda", "Op. 110", "public domain", "in the style of Chet Baker & Bill Evans",
                     "IMSLP", "Alex'Not", "CC BY-SA 4.0", "Schott", "Salamander Grand Piano V3",
-                    "Alexander Holm", "CC-BY 3.0", "VSCO-2-CE", "Karoryfer", "Virtuosity Drums", "CC0"]
+                    "Alexander Holm", "CC-BY 3.0", "VSCO-2-CE", "Karoryfer", "Unruly Drums", "Virtuosity Drums", "CC0"]
 
 
 # ───────────────────────── 時間軸 ─────────────────────────
@@ -502,6 +502,9 @@ def build(a) -> int:
     if a.max_seconds:
         music = music[:total_f * SPF]
     music, nf = pad_to_frames(music)
+    if nf == total_f + 1:
+        # 時間軸用四捨五入、音訊用無條件進位：秒數小數 ≥0.5 幀以下時會差 1 幀，截掉的只是殘響尾巴（<1 幀）
+        music, nf = music[:total_f * SPF], total_f
     if nf != total_f:
         raise SystemExit(f"音樂 {nf} 幀 ≠ 時間軸 {total_f} 幀")
     amb = rm.ambient_track(pieces, total_f * SPF, work / "stretch.f32")

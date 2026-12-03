@@ -75,15 +75,16 @@
   {
    "name": "brush",
    "midi_track": "brush",
-   "sfz": "../sound/sfz/brush_jazz.sfz",
-   "gain_db": -1.0,
+   "sfz": "../sound/sfz/brush_v2_unruly.sfz",
+   "gain_db": -10.0,
    "pan": 0.05,
-   "reverb_send": 0.18,
+   "reverb_send": 0.2,
    "hpf_hz": 120,
    "lpf_hz": 0,
    "render_args": [
     "--use-eot"
-   ]
+   ],
+   "eq": []
   },
   {
    "name": "hihat",

@@ -1,5 +1,5 @@
 {
- "stems": "/mnt/c/Users/User/vn-engine-jazz/projects/kalliwoda-jazz/_render/music/iter6/stems",
+ "stems": "projects\\kalliwoda-jazz\\_render\\music\\final\\stems",
  "method": "basic-pitch (ICASSP 2022, ONNX) transcription of iter6 stems vs notated events; tempo map converts seconds↔beats",
  "trumpet": {
   "n_score": 249,
@@ -22,26 +22,33 @@
   "missing_examples": []
  },
  "bass": {
-  "n_score": 186,
+  "n_score": 246,
   "n_heard": 242,
-  "pairs": 186,
-  "pitch_match_rate_of_pairs": 0.9086,
-  "pitch_or_octave_match_rate_of_pairs": 0.9355,
-  "score_notes_recalled_exact_pitch": 0.9086,
-  "pitch_match_rate_pairs_from_C2_up": 0.9814,
-  "pairs_below_C2": 25,
-  "note_f1_listen": 0.79,
-  "beat_position_match_rate": 1.0,
-  "bar_match_rate_after_lag": 1.0,
-  "median_lag_beats": 0.03,
+  "pairs": 203,
+  "pitch_match_rate_of_pairs": 0.7143,
+  "pitch_or_octave_match_rate_of_pairs": 0.7685,
+  "score_notes_recalled_exact_pitch": 0.5894,
+  "pitch_match_rate_pairs_from_C2_up": 0.8047,
+  "pairs_below_C2": 34,
+  "note_f1_listen": 0.594,
+  "beat_position_match_rate": 0.9172,
+  "bar_match_rate_after_lag": 0.9931,
+  "median_lag_beats": 0.028,
   "p10_p90_lag_beats": [
-   0.005,
+   -0.001,
    0.093
   ],
   "wrong_pitch_examples": [
    {
     "t_ref": 33.103,
     "t_audio": 33.144,
+    "ref": "A1",
+    "heard": "G#2",
+    "semitones": 11
+   },
+   {
+    "t_ref": 33.621,
+    "t_audio": 34.155,
     "ref": "A1",
     "heard": "G#2",
     "semitones": 11
@@ -61,6 +68,13 @@
     "semitones": 10
    },
    {
+    "t_ref": 52.069,
+    "t_audio": 51.884,
+    "ref": "D#2",
+    "heard": "F2",
+    "semitones": 2
+   },
+   {
     "t_ref": 73.448,
     "t_audio": 73.491,
     "ref": "A#1",
@@ -68,35 +82,54 @@
     "semitones": 10
    },
    {
-    "t_ref": 132.069,
-    "t_audio": 132.102,
-    "ref": "A#1",
-    "heard": "G#2",
-    "semitones": 10
+    "t_ref": 73.793,
+    "t_audio": 73.585,
+    "ref": "D#2",
+    "heard": "F2",
+    "semitones": 2
    },
    {
-    "t_ref": 150.0,
-    "t_audio": 150.016,
-    "ref": "A#1",
-    "heard": "G#2",
-    "semitones": 10
-   },
-   {
-    "t_ref": 151.034,
-    "t_audio": 151.062,
-    "ref": "B1",
-    "heard": "G#2",
-    "semitones": 9
-   },
-   {
-    "t_ref": 156.207,
-    "t_audio": 156.254,
-    "ref": "A1",
-    "heard": "G#2",
-    "semitones": 11
+    "t_ref": 95.862,
+    "t_audio": 96.204,
+    "ref": "F#2",
+    "heard": "G2",
+    "semitones": 1
    }
   ],
-  "missing_examples": []
+  "missing_examples": [
+   {
+    "t_ref": 30.517,
+    "ref": "C#2"
+   },
+   {
+    "t_ref": 36.552,
+    "ref": "C#2"
+   },
+   {
+    "t_ref": 36.897,
+    "ref": "D2"
+   },
+   {
+    "t_ref": 49.138,
+    "ref": "D#2"
+   },
+   {
+    "t_ref": 52.414,
+    "ref": "E2"
+   },
+   {
+    "t_ref": 58.276,
+    "ref": "D#2"
+   },
+   {
+    "t_ref": 58.621,
+    "ref": "E2"
+   },
+   {
+    "t_ref": 70.69,
+    "ref": "F2"
+   }
+  ]
  },
  "piano": {
   "bars": [
@@ -125,9 +158,9 @@
    77,
    78
   ],
-  "mean_pc_recall": 0.993,
-  "mean_pc_precision": 1.0,
-  "bars_full_recall": 22,
+  "mean_pc_recall": 0.872,
+  "mean_pc_precision": 0.951,
+  "bars_full_recall": 16,
   "rows": [
    {
     "bar": 9,
@@ -319,11 +352,14 @@
     "bar": 38,
     "score_pcs": [
      0,
+     1,
      2,
-     3,
+     4,
      7,
      8,
-     10
+     9,
+     10,
+     11
     ],
     "heard_pcs": [
      0,
@@ -333,8 +369,8 @@
      8,
      10
     ],
-    "recall": 1.0,
-    "precision": 1.0
+    "recall": 0.556,
+    "precision": 0.833
    },
    {
     "bar": 39,
@@ -359,12 +395,15 @@
    {
     "bar": 40,
     "score_pcs": [
-     0,
+     1,
      2,
-     4,
+     3,
      5,
+     6,
      7,
-     10
+     8,
+     10,
+     11
     ],
     "heard_pcs": [
      0,
@@ -374,17 +413,20 @@
      7,
      10
     ],
-    "recall": 1.0,
-    "precision": 1.0
+    "recall": 0.444,
+    "precision": 0.667
    },
    {
     "bar": 41,
     "score_pcs": [
      0,
+     1,
      2,
      3,
      7,
-     10
+     8,
+     10,
+     11
     ],
     "heard_pcs": [
      0,
@@ -393,7 +435,7 @@
      7,
      10
     ],
-    "recall": 1.0,
+    "recall": 0.625,
     "precision": 1.0
    },
    {
@@ -405,6 +447,7 @@
      5,
      7,
      8,
+     9,
      10
     ],
     "heard_pcs": [
@@ -416,7 +459,7 @@
      8,
      10
     ],
-    "recall": 1.0,
+    "recall": 0.875,
     "precision": 1.0
    },
    {
@@ -441,7 +484,6 @@
    {
     "bar": 71,
     "score_pcs": [
-     0,
      2,
      5,
      7,
@@ -455,7 +497,7 @@
      10
     ],
     "recall": 1.0,
-    "precision": 1.0
+    "precision": 0.8
    },
    {
     "bar": 72,
@@ -481,6 +523,7 @@
     "score_pcs": [
      0,
      2,
+     3,
      7,
      10
     ],
@@ -490,7 +533,7 @@
      7,
      10
     ],
-    "recall": 1.0,
+    "recall": 0.8,
     "precision": 1.0
    },
    {
@@ -516,9 +559,14 @@
    },
    {
     "bar": 75,
-    "score_pcs": [],
+    "score_pcs": [
+     2,
+     5,
+     7,
+     10
+    ],
     "heard_pcs": [],
-    "recall": null,
+    "recall": 0.0,
     "precision": null
    },
    {
@@ -526,6 +574,7 @@
     "score_pcs": [
      0,
      2,
+     5,
      7,
      10
     ],
@@ -535,7 +584,7 @@
      7,
      10
     ],
-    "recall": 1.0,
+    "recall": 0.8,
     "precision": 1.0
    },
    {
@@ -543,11 +592,8 @@
     "score_pcs": [
      1,
      2,
-     5,
      6,
-     7,
-     8,
-     10
+     8
     ],
     "heard_pcs": [
      1,
@@ -559,7 +605,7 @@
      10
     ],
     "recall": 1.0,
-    "precision": 1.0
+    "precision": 0.571
    },
    {
     "bar": 78,
@@ -590,20 +636,20 @@
    "score_notes": 249
   },
   "bass": {
-   "midi_notes": 186,
-   "matched_same_pitch_within_1_beat": 186,
+   "midi_notes": 246,
+   "matched_same_pitch_within_1_beat": 246,
    "match_rate": 1.0,
    "within_half_beat": 1.0,
    "median_humanize_offset_beats": 0.01,
-   "score_notes": 186
+   "score_notes": 246
   },
   "piano": {
-   "midi_notes": 654,
-   "matched_same_pitch_within_1_beat": 654,
+   "midi_notes": 716,
+   "matched_same_pitch_within_1_beat": 716,
    "match_rate": 1.0,
-   "within_half_beat": 0.9954,
-   "median_humanize_offset_beats": 0.022,
-   "score_notes": 654
+   "within_half_beat": 0.9958,
+   "median_humanize_offset_beats": 0.03,
+   "score_notes": 716
   }
  }
 }

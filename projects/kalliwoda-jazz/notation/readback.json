@@ -5,7 +5,7 @@
   "measures": 96,
   "time": "3/4",
   "key_sharps_first_part": -1,
-  "chord_symbols": 260,
+  "chord_symbols": 274,
   "measures_not_3_beats": [],
   "trumpet_notes_match": {
    "read": 249,
@@ -13,8 +13,8 @@
    "identical": true
   },
   "bass_notes_match": {
-   "read": 186,
-   "expected": 186,
+   "read": 246,
+   "expected": 246,
    "identical": true
   }
  },
@@ -24,7 +24,7 @@
   "measures": 96,
   "time": "3/4",
   "key_sharps_first_part": -1,
-  "chord_symbols": 130,
+  "chord_symbols": 137,
   "measures_not_3_beats": [],
   "trumpet_notes_match": {
    "read": 249,
@@ -38,7 +38,7 @@
   "measures": 96,
   "time": "3/4",
   "key_sharps_first_part": -3,
-  "chord_symbols": 130,
+  "chord_symbols": 137,
   "measures_not_3_beats": [],
   "trumpet_notes_match": {
    "read": 249,
@@ -52,11 +52,11 @@
   "measures": 96,
   "time": "3/4",
   "key_sharps_first_part": -3,
-  "chord_symbols": 130,
+  "chord_symbols": 137,
   "measures_not_3_beats": [],
   "bass_notes_match": {
-   "read": 186,
-   "expected": 186,
+   "read": 246,
+   "expected": 246,
    "identical": true
   }
  },
@@ -75,7 +75,7 @@
   "measures": 96,
   "time": "3/4",
   "key_sharps_first_part": -3,
-  "chord_symbols": 130,
+  "chord_symbols": 137,
   "measures_not_3_beats": []
  },
  "parts/piano_comp_slash.musicxml": {
@@ -84,7 +84,7 @@
   "measures": 96,
   "time": "3/4",
   "key_sharps_first_part": -3,
-  "chord_symbols": 130,
+  "chord_symbols": 137,
   "measures_not_3_beats": []
  },
  "parts/trumpet_bb.musicxml": {
@@ -93,7 +93,7 @@
   "measures": 96,
   "time": "3/4",
   "key_sharps_first_part": -1,
-  "chord_symbols": 95,
+  "chord_symbols": 96,
   "measures_not_3_beats": [],
   "trumpet_notes_match": {
    "read": 249,
