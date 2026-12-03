@@ -1,0 +1,822 @@
+{
+ "project": "kalliwoda-jazz",
+ "variant": "performance",
+ "resolution": [
+  1280,
+  400
+ ],
+ "model": "MiniMax H3 t2v turbo",
+ "total_music_sec": 312.633,
+ "clip_sec": 10.5,
+ "head": 1.0,
+ "ratio_note": "2026-12-03 試生 1280x400（3.2:1，seed 17201，perf_head_ab_01 提示詞）：構圖完整、主體不變形、沒有重複主體，第 0 幀就落在指定構圖；直接採用，剪接端只需等比放大到 1920x600、不必裁切。",
+ "sections": [
+  {
+   "id": "intro",
+   "zh": "前奏（鋼琴獨奏，主題動機）",
+   "lead": "piano",
+   "start_s": 0.0,
+   "end_s": 24.828,
+   "n_shots": 3
+  },
+  {
+   "id": "head_ab",
+   "zh": "小號主題 a＋b",
+   "lead": "trumpet",
+   "start_s": 24.828,
+   "end_s": 74.483,
+   "n_shots": 5
+  },
+  {
+   "id": "head_a2",
+   "zh": "主題後半 a′（刪 R22–R28）",
+   "lead": "trumpet",
+   "start_s": 74.483,
+   "end_s": 108.621,
+   "n_shots": 4
+  },
+  {
+   "id": "piano_solo",
+   "zh": "鋼琴獨奏（主題和聲）",
+   "lead": "piano",
+   "start_s": 108.621,
+   "end_s": 158.276,
+   "n_shots": 5
+  },
+  {
+   "id": "interlude",
+   "zh": "間奏（轉 c 小調）",
+   "lead": "piano",
+   "start_s": 158.276,
+   "end_s": 170.69,
+   "n_shots": 2
+  },
+  {
+   "id": "theme2",
+   "zh": "小號第二主題（harmon 弱音器）",
+   "lead": "trumpet",
+   "start_s": 170.69,
+   "end_s": 207.931,
+   "n_shots": 4
+  },
+  {
+   "id": "link",
+   "zh": "回主題的過門",
+   "lead": "piano",
+   "start_s": 207.931,
+   "end_s": 217.241,
+   "n_shots": 1
+  },
+  {
+   "id": "return",
+   "zh": "回到主題",
+   "lead": "trumpet",
+   "start_s": 217.241,
+   "end_s": 257.586,
+   "n_shots": 4
+  },
+  {
+   "id": "coda",
+   "zh": "尾聲（漸慢、下屬變格、延長和弦）",
+   "lead": "trumpet",
+   "start_s": 257.586,
+   "end_s": 312.633,
+   "n_shots": 6
+  }
+ ],
+ "shots": [
+  {
+   "id": "perf_intro_01",
+   "section": "intro",
+   "section_zh": "前奏（鋼琴獨奏，主題動機）",
+   "lead": "piano",
+   "trumpet": null,
+   "music_start": 0.0,
+   "music_end": 8.276,
+   "music_sec": 8.276,
+   "desc_zh": "遠景：昏暗小舞台，只有鋼琴一盞燈，bass 與鼓在暗處",
+   "look": "A dim tiny jazz club stage seen from the dark back of the room: a black grand piano lit by one low amber lamp, an upright double bass and a small drum kit waiting in the shadows beside it, smoke drifting through the light",
+   "camera": "Very slow push-in toward the stage.",
+   "people": "band",
+   "instruments": [
+    "piano",
+    "bass",
+    "drums"
+   ],
+   "seed": 17101,
+   "gen_sec": 11.5,
+   "head": 1.0,
+   "prompt": "Late-night jazz club performance, like a 1950s cool-jazz record session photographed on the bandstand. Shot on 35mm film, heavy film grain, almost monochrome: faded, strongly desaturated colors, only a faint hint of amber and cold teal, deep blacks, soft halation, haze of smoke in the stage light. Shallow depth of field. Very slow, gentle camera movement, no fast cuts, relaxed unhurried motion. Never show any face: the musicians stay anonymous, faces always out of frame, turned away or lost in pure black shadow, and they do not resemble any real person. No text, no letters, no numbers, no logos, no brand names or engravings on any instrument, plain unmarked drum heads, no signs, no posters, no music stands with sheet music, no watermark, no subtitles. Anatomically correct hands with five fingers.\n\nThe shot opens directly on this framing. A dim tiny jazz club stage seen from the dark back of the room: a black grand piano lit by one low amber lamp, an upright double bass and a small drum kit waiting in the shadows beside it, smoke drifting through the light. The musicians are small dark featureless silhouettes against hazy backlight, seen from the back of the dark room; no faces or facial features visible, no audience in focus. The piano is a black grand piano with black and white keys in the correct pattern. The bass is a large upright acoustic double bass standing on its endpin, played by plucking the gut strings with the fingers, no bow; not an electric bass guitar. The drummer holds wire jazz brushes, not drumsticks; a small jazz kit with a snare drum, hi-hat and ride cymbal.\n\nVery slow push-in toward the stage.\n\nAudio: quiet room tone of a small dark jazz club, faint air and soft rustle. No music, no speech, no voices."
+  },
+  {
+   "id": "perf_intro_02",
+   "section": "intro",
+   "section_zh": "前奏（鋼琴獨奏，主題動機）",
+   "lead": "piano",
+   "trumpet": null,
+   "music_start": 8.276,
+   "music_end": 16.552,
+   "music_sec": 8.276,
+   "desc_zh": "鋼琴雙手按下輕柔和弦",
+   "look": "Close-up of two hands on the keys of a grand piano, softly pressing a slow quiet chord, warm amber lamp light on the ivory keys, the rest of the piano dissolving into darkness",
+   "camera": "Static, extremely slow drift along the keyboard.",
+   "people": "hands",
+   "instruments": [
+    "piano"
+   ],
+   "seed": 17102,
+   "gen_sec": 11.5,
+   "head": 1.0,
+   "prompt": "Late-night jazz club performance, like a 1950s cool-jazz record session photographed on the bandstand. Shot on 35mm film, heavy film grain, almost monochrome: faded, strongly desaturated colors, only a faint hint of amber and cold teal, deep blacks, soft halation, haze of smoke in the stage light. Shallow depth of field. Very slow, gentle camera movement, no fast cuts, relaxed unhurried motion. Never show any face: the musicians stay anonymous, faces always out of frame, turned away or lost in pure black shadow, and they do not resemble any real person. No text, no letters, no numbers, no logos, no brand names or engravings on any instrument, plain unmarked drum heads, no signs, no posters, no music stands with sheet music, no watermark, no subtitles. Anatomically correct hands with five fingers.\n\nThe shot opens directly on this framing. Close-up of two hands on the keys of a grand piano, softly pressing a slow quiet chord, warm amber lamp light on the ivory keys, the rest of the piano dissolving into darkness. Tight framing on the hands and the instrument only: the musician's head, face and shoulders stay outside the frame for the whole shot. The piano is a black grand piano with black and white keys in the correct pattern.\n\nStatic, extremely slow drift along the keyboard.\n\nAudio: quiet room tone of a small dark jazz club, faint air and soft rustle. No music, no speech, no voices."
+  },
+  {
+   "id": "perf_intro_03",
+   "section": "intro",
+   "section_zh": "前奏（鋼琴獨奏，主題動機）",
+   "lead": "piano",
+   "trumpet": null,
+   "music_start": 16.552,
+   "music_end": 24.828,
+   "music_sec": 8.276,
+   "desc_zh": "琴槌輕敲琴弦",
+   "look": "Inside an open grand piano: felt hammers rising and gently striking the steel strings, the golden cast-iron frame and brass tuning pins in dim warm light",
+   "camera": "Macro, very slow push along the hammers.",
+   "people": "hands",
+   "instruments": [
+    "piano"
+   ],
+   "seed": 17103,
+   "gen_sec": 11.5,
+   "head": 1.0,
+   "prompt": "Late-night jazz club performance, like a 1950s cool-jazz record session photographed on the bandstand. Shot on 35mm film, heavy film grain, almost monochrome: faded, strongly desaturated colors, only a faint hint of amber and cold teal, deep blacks, soft halation, haze of smoke in the stage light. Shallow depth of field. Very slow, gentle camera movement, no fast cuts, relaxed unhurried motion. Never show any face: the musicians stay anonymous, faces always out of frame, turned away or lost in pure black shadow, and they do not resemble any real person. No text, no letters, no numbers, no logos, no brand names or engravings on any instrument, plain unmarked drum heads, no signs, no posters, no music stands with sheet music, no watermark, no subtitles. Anatomically correct hands with five fingers.\n\nThe shot opens directly on this framing. Inside an open grand piano: felt hammers rising and gently striking the steel strings, the golden cast-iron frame and brass tuning pins in dim warm light. Tight framing on the hands and the instrument only: the musician's head, face and shoulders stay outside the frame for the whole shot. The piano is a black grand piano with black and white keys in the correct pattern.\n\nMacro, very slow push along the hammers.\n\nAudio: quiet room tone of a small dark jazz club, faint air and soft rustle. No music, no speech, no voices."
+  },
+  {
+   "id": "perf_head_ab_01",
+   "section": "head_ab",
+   "section_zh": "小號主題 a＋b",
+   "lead": "trumpet",
+   "trumpet": "open",
+   "music_start": 24.828,
+   "music_end": 34.759,
+   "music_sec": 9.931,
+   "desc_zh": "小號手指按活塞鍵（側面特寫）",
+   "look": "Side close-up of a trumpet held horizontally: the right-hand fingers slowly pressing the three piston valves, polished brass catching warm amber stage light, deep black background",
+   "camera": "Static, slow focus breathing.",
+   "people": "hands",
+   "instruments": [
+    "trumpet"
+   ],
+   "seed": 17201,
+   "gen_sec": 11.5,
+   "head": 1.0,
+   "prompt": "Late-night jazz club performance, like a 1950s cool-jazz record session photographed on the bandstand. Shot on 35mm film, heavy film grain, almost monochrome: faded, strongly desaturated colors, only a faint hint of amber and cold teal, deep blacks, soft halation, haze of smoke in the stage light. Shallow depth of field. Very slow, gentle camera movement, no fast cuts, relaxed unhurried motion. Never show any face: the musicians stay anonymous, faces always out of frame, turned away or lost in pure black shadow, and they do not resemble any real person. No text, no letters, no numbers, no logos, no brand names or engravings on any instrument, plain unmarked drum heads, no signs, no posters, no music stands with sheet music, no watermark, no subtitles. Anatomically correct hands with five fingers.\n\nThe shot opens directly on this framing. Side close-up of a trumpet held horizontally: the right-hand fingers slowly pressing the three piston valves, polished brass catching warm amber stage light, deep black background. Tight framing on the hands and the instrument only: the musician's head, face and shoulders stay outside the frame for the whole shot. The horn is a brass trumpet with three piston valves and a straight flared bell, not a saxophone, not a trombone.\n\nStatic, slow focus breathing.\n\nAudio: quiet room tone of a small dark jazz club, faint air and soft rustle. No music, no speech, no voices."
+  },
+  {
+   "id": "perf_head_ab_02",
+   "section": "head_ab",
+   "section_zh": "小號主題 a＋b",
+   "lead": "trumpet",
+   "trumpet": "open",
+   "music_start": 34.759,
+   "music_end": 44.69,
+   "music_sec": 9.931,
+   "desc_zh": "小號喇叭口側影，逆光煙霧",
+   "look": "The flared bell of a trumpet in profile, pointing slightly to the right while being played, backlit by a hazy amber spotlight, smoke glowing around the rim",
+   "camera": "Very slow lateral drift.",
+   "people": "hands",
+   "instruments": [
+    "trumpet"
+   ],
+   "seed": 17202,
+   "gen_sec": 11.5,
+   "head": 1.0,
+   "prompt": "Late-night jazz club performance, like a 1950s cool-jazz record session photographed on the bandstand. Shot on 35mm film, heavy film grain, almost monochrome: faded, strongly desaturated colors, only a faint hint of amber and cold teal, deep blacks, soft halation, haze of smoke in the stage light. Shallow depth of field. Very slow, gentle camera movement, no fast cuts, relaxed unhurried motion. Never show any face: the musicians stay anonymous, faces always out of frame, turned away or lost in pure black shadow, and they do not resemble any real person. No text, no letters, no numbers, no logos, no brand names or engravings on any instrument, plain unmarked drum heads, no signs, no posters, no music stands with sheet music, no watermark, no subtitles. Anatomically correct hands with five fingers.\n\nThe shot opens directly on this framing. The flared bell of a trumpet in profile, pointing slightly to the right while being played, backlit by a hazy amber spotlight, smoke glowing around the rim. Tight framing on the hands and the instrument only: the musician's head, face and shoulders stay outside the frame for the whole shot. The horn is a brass trumpet with three piston valves and a straight flared bell, not a saxophone, not a trombone.\n\nVery slow lateral drift.\n\nAudio: quiet room tone of a small dark jazz club, faint air and soft rustle. No music, no speech, no voices."
+  },
+  {
+   "id": "perf_head_ab_03",
+   "section": "head_ab",
+   "section_zh": "小號主題 a＋b",
+   "lead": "trumpet",
+   "trumpet": "open",
+   "music_start": 44.69,
+   "music_end": 54.621,
+   "music_sec": 9.931,
+   "desc_zh": "小號手背光剪影（背面）",
+   "look": "A trumpeter seen from behind on a small stage, playing the trumpet toward a single warm spotlight, his back and shoulders a black silhouette with a thin rim of light, smoke in the beam",
+   "camera": "Static long lens, soft focus breathing.",
+   "people": "silhouette",
+   "instruments": [
+    "trumpet"
+   ],
+   "seed": 17203,
+   "gen_sec": 11.5,
+   "head": 1.0,
+   "prompt": "Late-night jazz club performance, like a 1950s cool-jazz record session photographed on the bandstand. Shot on 35mm film, heavy film grain, almost monochrome: faded, strongly desaturated colors, only a faint hint of amber and cold teal, deep blacks, soft halation, haze of smoke in the stage light. Shallow depth of field. Very slow, gentle camera movement, no fast cuts, relaxed unhurried motion. Never show any face: the musicians stay anonymous, faces always out of frame, turned away or lost in pure black shadow, and they do not resemble any real person. No text, no letters, no numbers, no logos, no brand names or engravings on any instrument, plain unmarked drum heads, no signs, no posters, no music stands with sheet music, no watermark, no subtitles. Anatomically correct hands with five fingers.\n\nThe shot opens directly on this framing. A trumpeter seen from behind on a small stage, playing the trumpet toward a single warm spotlight, his back and shoulders a black silhouette with a thin rim of light, smoke in the beam. The musician is a dark featureless silhouette against strong backlight, seen from behind or from the back three-quarter, the head turned away and lost in black shadow; no face, no facial features are ever visible, no other people. The horn is a brass trumpet with three piston valves and a straight flared bell, not a saxophone, not a trombone.\n\nStatic long lens, soft focus breathing.\n\nAudio: quiet room tone of a small dark jazz club, faint air and soft rustle. No music, no speech, no voices."
+  },
+  {
+   "id": "perf_head_ab_04",
+   "section": "head_ab",
+   "section_zh": "小號主題 a＋b",
+   "lead": "trumpet",
+   "trumpet": "open",
+   "music_start": 54.621,
+   "music_end": 64.552,
+   "music_sec": 9.931,
+   "desc_zh": "低音提琴撥弦的手",
+   "look": "Close-up of fingers plucking the thick strings of an upright double bass with slow relaxed strokes, the strings vibrating, the warm wooden body glowing amber",
+   "camera": "Slow tilt along the strings.",
+   "people": "hands",
+   "instruments": [
+    "bass"
+   ],
+   "seed": 17204,
+   "gen_sec": 11.5,
+   "head": 1.0,
+   "prompt": "Late-night jazz club performance, like a 1950s cool-jazz record session photographed on the bandstand. Shot on 35mm film, heavy film grain, almost monochrome: faded, strongly desaturated colors, only a faint hint of amber and cold teal, deep blacks, soft halation, haze of smoke in the stage light. Shallow depth of field. Very slow, gentle camera movement, no fast cuts, relaxed unhurried motion. Never show any face: the musicians stay anonymous, faces always out of frame, turned away or lost in pure black shadow, and they do not resemble any real person. No text, no letters, no numbers, no logos, no brand names or engravings on any instrument, plain unmarked drum heads, no signs, no posters, no music stands with sheet music, no watermark, no subtitles. Anatomically correct hands with five fingers.\n\nThe shot opens directly on this framing. Close-up of fingers plucking the thick strings of an upright double bass with slow relaxed strokes, the strings vibrating, the warm wooden body glowing amber. Tight framing on the hands and the instrument only: the musician's head, face and shoulders stay outside the frame for the whole shot. The bass is a large upright acoustic double bass standing on its endpin, played by plucking the gut strings with the fingers, no bow; not an electric bass guitar.\n\nSlow tilt along the strings.\n\nAudio: quiet room tone of a small dark jazz club, faint air and soft rustle. No music, no speech, no voices."
+  },
+  {
+   "id": "perf_head_ab_05",
+   "section": "head_ab",
+   "section_zh": "小號主題 a＋b",
+   "lead": "trumpet",
+   "trumpet": "open",
+   "music_start": 64.552,
+   "music_end": 74.483,
+   "music_sec": 9.931,
+   "desc_zh": "刷子在小鼓上畫圈",
+   "look": "Wire jazz brushes sweeping slow circles on the white coated head of a snare drum, the second brush tapping lightly, the hi-hat soft in the background",
+   "camera": "Static low angle.",
+   "people": "hands",
+   "instruments": [
+    "drums"
+   ],
+   "seed": 17205,
+   "gen_sec": 11.5,
+   "head": 1.0,
+   "prompt": "Late-night jazz club performance, like a 1950s cool-jazz record session photographed on the bandstand. Shot on 35mm film, heavy film grain, almost monochrome: faded, strongly desaturated colors, only a faint hint of amber and cold teal, deep blacks, soft halation, haze of smoke in the stage light. Shallow depth of field. Very slow, gentle camera movement, no fast cuts, relaxed unhurried motion. Never show any face: the musicians stay anonymous, faces always out of frame, turned away or lost in pure black shadow, and they do not resemble any real person. No text, no letters, no numbers, no logos, no brand names or engravings on any instrument, plain unmarked drum heads, no signs, no posters, no music stands with sheet music, no watermark, no subtitles. Anatomically correct hands with five fingers.\n\nThe shot opens directly on this framing. Wire jazz brushes sweeping slow circles on the white coated head of a snare drum, the second brush tapping lightly, the hi-hat soft in the background. Tight framing on the hands and the instrument only: the musician's head, face and shoulders stay outside the frame for the whole shot. The drummer holds wire jazz brushes, not drumsticks; a small jazz kit with a snare drum, hi-hat and ride cymbal.\n\nStatic low angle.\n\nAudio: quiet room tone of a small dark jazz club, faint air and soft rustle. No music, no speech, no voices."
+  },
+  {
+   "id": "perf_head_a2_01",
+   "section": "head_a2",
+   "section_zh": "主題後半 a′（刪 R22–R28）",
+   "lead": "trumpet",
+   "trumpet": "open",
+   "music_start": 74.483,
+   "music_end": 83.017,
+   "music_sec": 8.534,
+   "desc_zh": "小號活塞鍵與手指（低角度微距）",
+   "look": "Low-angle macro of trumpet valves and fingers pressing them slowly, valve caps and slides glinting, warm amber light from the side, deep shadows",
+   "camera": "Static, slow rack focus.",
+   "people": "hands",
+   "instruments": [
+    "trumpet"
+   ],
+   "seed": 17301,
+   "gen_sec": 11.5,
+   "head": 1.0,
+   "prompt": "Late-night jazz club performance, like a 1950s cool-jazz record session photographed on the bandstand. Shot on 35mm film, heavy film grain, almost monochrome: faded, strongly desaturated colors, only a faint hint of amber and cold teal, deep blacks, soft halation, haze of smoke in the stage light. Shallow depth of field. Very slow, gentle camera movement, no fast cuts, relaxed unhurried motion. Never show any face: the musicians stay anonymous, faces always out of frame, turned away or lost in pure black shadow, and they do not resemble any real person. No text, no letters, no numbers, no logos, no brand names or engravings on any instrument, plain unmarked drum heads, no signs, no posters, no music stands with sheet music, no watermark, no subtitles. Anatomically correct hands with five fingers.\n\nThe shot opens directly on this framing. Low-angle macro of trumpet valves and fingers pressing them slowly, valve caps and slides glinting, warm amber light from the side, deep shadows. Tight framing on the hands and the instrument only: the musician's head, face and shoulders stay outside the frame for the whole shot. The horn is a brass trumpet with three piston valves and a straight flared bell, not a saxophone, not a trombone.\n\nStatic, slow rack focus.\n\nAudio: quiet room tone of a small dark jazz club, faint air and soft rustle. No music, no speech, no voices."
+  },
+  {
+   "id": "perf_head_a2_02",
+   "section": "head_a2",
+   "section_zh": "主題後半 a′（刪 R22–R28）",
+   "lead": "trumpet",
+   "trumpet": "open",
+   "music_start": 83.017,
+   "music_end": 91.552,
+   "music_sec": 8.534,
+   "desc_zh": "鋼琴伴奏的左手和弦",
+   "look": "Close-up of the left hand comping soft chords on the lower keys of a grand piano, the right hand resting lightly, warm lamp light",
+   "camera": "Slow glide along the keyboard.",
+   "people": "hands",
+   "instruments": [
+    "piano"
+   ],
+   "seed": 17302,
+   "gen_sec": 11.5,
+   "head": 1.0,
+   "prompt": "Late-night jazz club performance, like a 1950s cool-jazz record session photographed on the bandstand. Shot on 35mm film, heavy film grain, almost monochrome: faded, strongly desaturated colors, only a faint hint of amber and cold teal, deep blacks, soft halation, haze of smoke in the stage light. Shallow depth of field. Very slow, gentle camera movement, no fast cuts, relaxed unhurried motion. Never show any face: the musicians stay anonymous, faces always out of frame, turned away or lost in pure black shadow, and they do not resemble any real person. No text, no letters, no numbers, no logos, no brand names or engravings on any instrument, plain unmarked drum heads, no signs, no posters, no music stands with sheet music, no watermark, no subtitles. Anatomically correct hands with five fingers.\n\nThe shot opens directly on this framing. Close-up of the left hand comping soft chords on the lower keys of a grand piano, the right hand resting lightly, warm lamp light. Tight framing on the hands and the instrument only: the musician's head, face and shoulders stay outside the frame for the whole shot. The piano is a black grand piano with black and white keys in the correct pattern.\n\nSlow glide along the keyboard.\n\nAudio: quiet room tone of a small dark jazz club, faint air and soft rustle. No music, no speech, no voices."
+  },
+  {
+   "id": "perf_head_a2_03",
+   "section": "head_a2",
+   "section_zh": "主題後半 a′（刪 R22–R28）",
+   "lead": "trumpet",
+   "trumpet": "open",
+   "music_start": 91.552,
+   "music_end": 100.087,
+   "music_sec": 8.534,
+   "desc_zh": "三人同框遠景剪影",
+   "look": "Wide view from the dark back of a small jazz club: on the low stage a trumpeter, a pianist at a black grand piano and an upright bass player perform together, all three backlit dark silhouettes in amber haze, the drummer barely visible behind them",
+   "camera": "Very slow push-in.",
+   "people": "band",
+   "instruments": [
+    "trumpet",
+    "piano",
+    "bass",
+    "drums"
+   ],
+   "seed": 17303,
+   "gen_sec": 11.5,
+   "head": 1.0,
+   "prompt": "Late-night jazz club performance, like a 1950s cool-jazz record session photographed on the bandstand. Shot on 35mm film, heavy film grain, almost monochrome: faded, strongly desaturated colors, only a faint hint of amber and cold teal, deep blacks, soft halation, haze of smoke in the stage light. Shallow depth of field. Very slow, gentle camera movement, no fast cuts, relaxed unhurried motion. Never show any face: the musicians stay anonymous, faces always out of frame, turned away or lost in pure black shadow, and they do not resemble any real person. No text, no letters, no numbers, no logos, no brand names or engravings on any instrument, plain unmarked drum heads, no signs, no posters, no music stands with sheet music, no watermark, no subtitles. Anatomically correct hands with five fingers.\n\nThe shot opens directly on this framing. Wide view from the dark back of a small jazz club: on the low stage a trumpeter, a pianist at a black grand piano and an upright bass player perform together, all three backlit dark silhouettes in amber haze, the drummer barely visible behind them. The musicians are small dark featureless silhouettes against hazy backlight, seen from the back of the dark room; no faces or facial features visible, no audience in focus. The horn is a brass trumpet with three piston valves and a straight flared bell, not a saxophone, not a trombone. The piano is a black grand piano with black and white keys in the correct pattern. The bass is a large upright acoustic double bass standing on its endpin, played by plucking the gut strings with the fingers, no bow; not an electric bass guitar. The drummer holds wire jazz brushes, not drumsticks; a small jazz kit with a snare drum, hi-hat and ride cymbal.\n\nVery slow push-in.\n\nAudio: quiet room tone of a small dark jazz club, faint air and soft rustle. No music, no speech, no voices."
+  },
+  {
+   "id": "perf_head_a2_04",
+   "section": "head_a2",
+   "section_zh": "主題後半 a′（刪 R22–R28）",
+   "lead": "trumpet",
+   "trumpet": "open",
+   "music_start": 100.087,
+   "music_end": 108.621,
+   "music_sec": 8.534,
+   "desc_zh": "小號喇叭口特寫，燈光耀斑",
+   "look": "Close-up of the trumpet bell while it is played, its polished brass reflecting the amber stage lamp with a soft lens flare, smoke curling past",
+   "camera": "Very slow orbit around the bell.",
+   "people": "hands",
+   "instruments": [
+    "trumpet"
+   ],
+   "seed": 17304,
+   "gen_sec": 11.5,
+   "head": 1.0,
+   "prompt": "Late-night jazz club performance, like a 1950s cool-jazz record session photographed on the bandstand. Shot on 35mm film, heavy film grain, almost monochrome: faded, strongly desaturated colors, only a faint hint of amber and cold teal, deep blacks, soft halation, haze of smoke in the stage light. Shallow depth of field. Very slow, gentle camera movement, no fast cuts, relaxed unhurried motion. Never show any face: the musicians stay anonymous, faces always out of frame, turned away or lost in pure black shadow, and they do not resemble any real person. No text, no letters, no numbers, no logos, no brand names or engravings on any instrument, plain unmarked drum heads, no signs, no posters, no music stands with sheet music, no watermark, no subtitles. Anatomically correct hands with five fingers.\n\nThe shot opens directly on this framing. Close-up of the trumpet bell while it is played, its polished brass reflecting the amber stage lamp with a soft lens flare, smoke curling past. Tight framing on the hands and the instrument only: the musician's head, face and shoulders stay outside the frame for the whole shot. The horn is a brass trumpet with three piston valves and a straight flared bell, not a saxophone, not a trombone.\n\nVery slow orbit around the bell.\n\nAudio: quiet room tone of a small dark jazz club, faint air and soft rustle. No music, no speech, no voices."
+  },
+  {
+   "id": "perf_piano_solo_01",
+   "section": "piano_solo",
+   "section_zh": "鋼琴獨奏（主題和聲）",
+   "lead": "piano",
+   "trumpet": null,
+   "music_start": 108.621,
+   "music_end": 118.552,
+   "music_sec": 9.931,
+   "desc_zh": "鋼琴獨奏雙手（俯拍）",
+   "look": "Top-down view of two hands playing a flowing melody on the front edge of the keys of a grand piano, the right hand moving smoothly up the keyboard, warm lamp light. The frame is cropped tight on the front half of the keys and the hands; the fallboard and nameboard behind the keys are never in frame",
+   "camera": "Slow glide following the right hand.",
+   "people": "hands",
+   "instruments": [
+    "piano"
+   ],
+   "seed": 17401,
+   "gen_sec": 11.5,
+   "head": 1.0,
+   "prompt": "Late-night jazz club performance, like a 1950s cool-jazz record session photographed on the bandstand. Shot on 35mm film, heavy film grain, almost monochrome: faded, strongly desaturated colors, only a faint hint of amber and cold teal, deep blacks, soft halation, haze of smoke in the stage light. Shallow depth of field. Very slow, gentle camera movement, no fast cuts, relaxed unhurried motion. Never show any face: the musicians stay anonymous, faces always out of frame, turned away or lost in pure black shadow, and they do not resemble any real person. No text, no letters, no numbers, no logos, no brand names or engravings on any instrument, plain unmarked drum heads, no signs, no posters, no music stands with sheet music, no watermark, no subtitles. Anatomically correct hands with five fingers.\n\nThe shot opens directly on this framing. Top-down view of two hands playing a flowing melody on the front edge of the keys of a grand piano, the right hand moving smoothly up the keyboard, warm lamp light. The frame is cropped tight on the front half of the keys and the hands; the fallboard and nameboard behind the keys are never in frame. Tight framing on the hands and the instrument only: the musician's head, face and shoulders stay outside the frame for the whole shot. The piano is a black grand piano with black and white keys in the correct pattern.\n\nSlow glide following the right hand.\n\nAudio: quiet room tone of a small dark jazz club, faint air and soft rustle. No music, no speech, no voices."
+  },
+  {
+   "id": "perf_piano_solo_02",
+   "section": "piano_solo",
+   "section_zh": "鋼琴獨奏（主題和聲）",
+   "lead": "piano",
+   "trumpet": null,
+   "music_start": 118.552,
+   "music_end": 128.483,
+   "music_sec": 9.931,
+   "desc_zh": "琴槌連續起落",
+   "look": "Inside an open grand piano: a row of felt hammers rising and striking the strings in a rippling pattern, warm light on the golden frame",
+   "camera": "Macro, slow push along the hammers.",
+   "people": "hands",
+   "instruments": [
+    "piano"
+   ],
+   "seed": 17402,
+   "gen_sec": 11.5,
+   "head": 1.0,
+   "prompt": "Late-night jazz club performance, like a 1950s cool-jazz record session photographed on the bandstand. Shot on 35mm film, heavy film grain, almost monochrome: faded, strongly desaturated colors, only a faint hint of amber and cold teal, deep blacks, soft halation, haze of smoke in the stage light. Shallow depth of field. Very slow, gentle camera movement, no fast cuts, relaxed unhurried motion. Never show any face: the musicians stay anonymous, faces always out of frame, turned away or lost in pure black shadow, and they do not resemble any real person. No text, no letters, no numbers, no logos, no brand names or engravings on any instrument, plain unmarked drum heads, no signs, no posters, no music stands with sheet music, no watermark, no subtitles. Anatomically correct hands with five fingers.\n\nThe shot opens directly on this framing. Inside an open grand piano: a row of felt hammers rising and striking the strings in a rippling pattern, warm light on the golden frame. Tight framing on the hands and the instrument only: the musician's head, face and shoulders stay outside the frame for the whole shot. The piano is a black grand piano with black and white keys in the correct pattern.\n\nMacro, slow push along the hammers.\n\nAudio: quiet room tone of a small dark jazz club, faint air and soft rustle. No music, no speech, no voices."
+  },
+  {
+   "id": "perf_piano_solo_03",
+   "section": "piano_solo",
+   "section_zh": "鋼琴獨奏（主題和聲）",
+   "lead": "piano",
+   "trumpet": null,
+   "music_start": 128.483,
+   "music_end": 138.414,
+   "music_sec": 9.931,
+   "desc_zh": "bass walking 的雙手",
+   "look": "Close-up of fingers walking along the strings of an upright double bass, plucking a steady walking line, the left hand moving on the dark fingerboard",
+   "camera": "Static, soft focus.",
+   "people": "hands",
+   "instruments": [
+    "bass"
+   ],
+   "seed": 17403,
+   "gen_sec": 11.5,
+   "head": 1.0,
+   "prompt": "Late-night jazz club performance, like a 1950s cool-jazz record session photographed on the bandstand. Shot on 35mm film, heavy film grain, almost monochrome: faded, strongly desaturated colors, only a faint hint of amber and cold teal, deep blacks, soft halation, haze of smoke in the stage light. Shallow depth of field. Very slow, gentle camera movement, no fast cuts, relaxed unhurried motion. Never show any face: the musicians stay anonymous, faces always out of frame, turned away or lost in pure black shadow, and they do not resemble any real person. No text, no letters, no numbers, no logos, no brand names or engravings on any instrument, plain unmarked drum heads, no signs, no posters, no music stands with sheet music, no watermark, no subtitles. Anatomically correct hands with five fingers.\n\nThe shot opens directly on this framing. Close-up of fingers walking along the strings of an upright double bass, plucking a steady walking line, the left hand moving on the dark fingerboard. Tight framing on the hands and the instrument only: the musician's head, face and shoulders stay outside the frame for the whole shot. The bass is a large upright acoustic double bass standing on its endpin, played by plucking the gut strings with the fingers, no bow; not an electric bass guitar.\n\nStatic, soft focus.\n\nAudio: quiet room tone of a small dark jazz club, faint air and soft rustle. No music, no speech, no voices."
+  },
+  {
+   "id": "perf_piano_solo_04",
+   "section": "piano_solo",
+   "section_zh": "鋼琴獨奏（主題和聲）",
+   "lead": "piano",
+   "trumpet": null,
+   "music_start": 138.414,
+   "music_end": 148.345,
+   "music_sec": 9.931,
+   "desc_zh": "刷子打 ride cymbal",
+   "look": "A wire jazz brush tapping and sliding on a large ride cymbal, the bronze cymbal shimmering in amber light, the snare drum soft in the background",
+   "camera": "Static macro, slow focus pull.",
+   "people": "hands",
+   "instruments": [
+    "drums"
+   ],
+   "seed": 17404,
+   "gen_sec": 11.5,
+   "head": 1.0,
+   "prompt": "Late-night jazz club performance, like a 1950s cool-jazz record session photographed on the bandstand. Shot on 35mm film, heavy film grain, almost monochrome: faded, strongly desaturated colors, only a faint hint of amber and cold teal, deep blacks, soft halation, haze of smoke in the stage light. Shallow depth of field. Very slow, gentle camera movement, no fast cuts, relaxed unhurried motion. Never show any face: the musicians stay anonymous, faces always out of frame, turned away or lost in pure black shadow, and they do not resemble any real person. No text, no letters, no numbers, no logos, no brand names or engravings on any instrument, plain unmarked drum heads, no signs, no posters, no music stands with sheet music, no watermark, no subtitles. Anatomically correct hands with five fingers.\n\nThe shot opens directly on this framing. A wire jazz brush tapping and sliding on a large ride cymbal, the bronze cymbal shimmering in amber light, the snare drum soft in the background. Tight framing on the hands and the instrument only: the musician's head, face and shoulders stay outside the frame for the whole shot. The drummer holds wire jazz brushes, not drumsticks; a small jazz kit with a snare drum, hi-hat and ride cymbal.\n\nStatic macro, slow focus pull.\n\nAudio: quiet room tone of a small dark jazz club, faint air and soft rustle. No music, no speech, no voices."
+  },
+  {
+   "id": "perf_piano_solo_05",
+   "section": "piano_solo",
+   "section_zh": "鋼琴獨奏（主題和聲）",
+   "lead": "piano",
+   "trumpet": null,
+   "music_start": 148.345,
+   "music_end": 158.276,
+   "music_sec": 9.931,
+   "desc_zh": "沿琴鍵低角度，手指跑句",
+   "look": "Low angle along the keyboard of a grand piano from its end, fingers in soft focus pressing keys in a slow run, the lamp glowing behind, smoke in the air",
+   "camera": "Static, slow rack focus from keys to hands.",
+   "people": "hands",
+   "instruments": [
+    "piano"
+   ],
+   "seed": 17405,
+   "gen_sec": 11.5,
+   "head": 1.0,
+   "prompt": "Late-night jazz club performance, like a 1950s cool-jazz record session photographed on the bandstand. Shot on 35mm film, heavy film grain, almost monochrome: faded, strongly desaturated colors, only a faint hint of amber and cold teal, deep blacks, soft halation, haze of smoke in the stage light. Shallow depth of field. Very slow, gentle camera movement, no fast cuts, relaxed unhurried motion. Never show any face: the musicians stay anonymous, faces always out of frame, turned away or lost in pure black shadow, and they do not resemble any real person. No text, no letters, no numbers, no logos, no brand names or engravings on any instrument, plain unmarked drum heads, no signs, no posters, no music stands with sheet music, no watermark, no subtitles. Anatomically correct hands with five fingers.\n\nThe shot opens directly on this framing. Low angle along the keyboard of a grand piano from its end, fingers in soft focus pressing keys in a slow run, the lamp glowing behind, smoke in the air. Tight framing on the hands and the instrument only: the musician's head, face and shoulders stay outside the frame for the whole shot. The piano is a black grand piano with black and white keys in the correct pattern.\n\nStatic, slow rack focus from keys to hands.\n\nAudio: quiet room tone of a small dark jazz club, faint air and soft rustle. No music, no speech, no voices."
+  },
+  {
+   "id": "perf_interlude_01",
+   "section": "interlude",
+   "section_zh": "間奏（轉 c 小調）",
+   "lead": "piano",
+   "trumpet": null,
+   "music_start": 158.276,
+   "music_end": 164.483,
+   "music_sec": 6.207,
+   "desc_zh": "冷色光下鋼琴右手單音旋律",
+   "look": "Close-up of a right hand playing a slow single-note melody on the keys of a grand piano in cold blue-grey light, deep shadows swallowing the rest of the keyboard. Low side angle at key level: only the keys and the hand are lit, the fallboard and nameboard behind the keys are never in frame",
+   "camera": "Very slow drift.",
+   "people": "hands",
+   "instruments": [
+    "piano"
+   ],
+   "seed": 17501,
+   "gen_sec": 11.5,
+   "head": 1.0,
+   "prompt": "Late-night jazz club performance, like a 1950s cool-jazz record session photographed on the bandstand. Shot on 35mm film, heavy film grain, almost monochrome: faded, strongly desaturated colors, only a faint hint of amber and cold teal, deep blacks, soft halation, haze of smoke in the stage light. Shallow depth of field. Very slow, gentle camera movement, no fast cuts, relaxed unhurried motion. Never show any face: the musicians stay anonymous, faces always out of frame, turned away or lost in pure black shadow, and they do not resemble any real person. No text, no letters, no numbers, no logos, no brand names or engravings on any instrument, plain unmarked drum heads, no signs, no posters, no music stands with sheet music, no watermark, no subtitles. Anatomically correct hands with five fingers.\n\nThe shot opens directly on this framing. Close-up of a right hand playing a slow single-note melody on the keys of a grand piano in cold blue-grey light, deep shadows swallowing the rest of the keyboard. Low side angle at key level: only the keys and the hand are lit, the fallboard and nameboard behind the keys are never in frame. Tight framing on the hands and the instrument only: the musician's head, face and shoulders stay outside the frame for the whole shot. The piano is a black grand piano with black and white keys in the correct pattern.\n\nVery slow drift.\n\nAudio: quiet room tone of a small dark jazz club, faint air and soft rustle. No music, no speech, no voices."
+  },
+  {
+   "id": "perf_interlude_02",
+   "section": "interlude",
+   "section_zh": "間奏（轉 c 小調）",
+   "lead": "piano",
+   "trumpet": null,
+   "music_start": 164.483,
+   "music_end": 170.69,
+   "music_sec": 6.207,
+   "desc_zh": "陰影中的琴弦與琴槌，冷光滑過",
+   "look": "The raised lid and strings of a black grand piano in darkness, a thin cold blue light sliding across the strings as hammers strike softly",
+   "camera": "Slow lateral dolly.",
+   "people": "hands",
+   "instruments": [
+    "piano"
+   ],
+   "seed": 17502,
+   "gen_sec": 11.5,
+   "head": 1.0,
+   "prompt": "Late-night jazz club performance, like a 1950s cool-jazz record session photographed on the bandstand. Shot on 35mm film, heavy film grain, almost monochrome: faded, strongly desaturated colors, only a faint hint of amber and cold teal, deep blacks, soft halation, haze of smoke in the stage light. Shallow depth of field. Very slow, gentle camera movement, no fast cuts, relaxed unhurried motion. Never show any face: the musicians stay anonymous, faces always out of frame, turned away or lost in pure black shadow, and they do not resemble any real person. No text, no letters, no numbers, no logos, no brand names or engravings on any instrument, plain unmarked drum heads, no signs, no posters, no music stands with sheet music, no watermark, no subtitles. Anatomically correct hands with five fingers.\n\nThe shot opens directly on this framing. The raised lid and strings of a black grand piano in darkness, a thin cold blue light sliding across the strings as hammers strike softly. Tight framing on the hands and the instrument only: the musician's head, face and shoulders stay outside the frame for the whole shot. The piano is a black grand piano with black and white keys in the correct pattern.\n\nSlow lateral dolly.\n\nAudio: quiet room tone of a small dark jazz club, faint air and soft rustle. No music, no speech, no voices."
+  },
+  {
+   "id": "perf_theme2_01",
+   "section": "theme2",
+   "section_zh": "小號第二主題（harmon 弱音器）",
+   "lead": "trumpet",
+   "trumpet": "harmon",
+   "music_start": 170.69,
+   "music_end": 180.0,
+   "music_sec": 9.31,
+   "desc_zh": "小號裝 harmon 弱音器特寫，冷光",
+   "look": "Close-up of a trumpet bell fitted with a metal harmon mute, the polished mute catching a single cold blue-grey light, the trumpet played softly, darkness all around",
+   "camera": "Very slow push-in.",
+   "people": "hands",
+   "instruments": [
+    "trumpet",
+    "harmon"
+   ],
+   "seed": 17601,
+   "gen_sec": 11.5,
+   "head": 1.0,
+   "prompt": "Late-night jazz club performance, like a 1950s cool-jazz record session photographed on the bandstand. Shot on 35mm film, heavy film grain, almost monochrome: faded, strongly desaturated colors, only a faint hint of amber and cold teal, deep blacks, soft halation, haze of smoke in the stage light. Shallow depth of field. Very slow, gentle camera movement, no fast cuts, relaxed unhurried motion. Never show any face: the musicians stay anonymous, faces always out of frame, turned away or lost in pure black shadow, and they do not resemble any real person. No text, no letters, no numbers, no logos, no brand names or engravings on any instrument, plain unmarked drum heads, no signs, no posters, no music stands with sheet music, no watermark, no subtitles. Anatomically correct hands with five fingers.\n\nThe shot opens directly on this framing. Close-up of a trumpet bell fitted with a metal harmon mute, the polished mute catching a single cold blue-grey light, the trumpet played softly, darkness all around. Tight framing on the hands and the instrument only: the musician's head, face and shoulders stay outside the frame for the whole shot. The horn is a brass trumpet with three piston valves and a straight flared bell, not a saxophone, not a trombone. The trumpet has a metal harmon wah-wah mute pressed into its bell: a round polished metal mute with a small cup at its center, filling the bell opening.\n\nVery slow push-in.\n\nAudio: quiet room tone of a small dark jazz club, faint air and soft rustle. No music, no speech, no voices."
+  },
+  {
+   "id": "perf_theme2_02",
+   "section": "theme2",
+   "section_zh": "小號第二主題（harmon 弱音器）",
+   "lead": "trumpet",
+   "trumpet": "harmon",
+   "music_start": 180.0,
+   "music_end": 189.31,
+   "music_sec": 9.31,
+   "desc_zh": "裝弱音器的小號，手指按鍵",
+   "look": "Side close-up of fingers slowly pressing the valves of a trumpet that has a harmon mute in its bell, cold blue light from one side, deep shadows",
+   "camera": "Static, slow focus pull.",
+   "people": "hands",
+   "instruments": [
+    "trumpet",
+    "harmon"
+   ],
+   "seed": 17602,
+   "gen_sec": 11.5,
+   "head": 1.0,
+   "prompt": "Late-night jazz club performance, like a 1950s cool-jazz record session photographed on the bandstand. Shot on 35mm film, heavy film grain, almost monochrome: faded, strongly desaturated colors, only a faint hint of amber and cold teal, deep blacks, soft halation, haze of smoke in the stage light. Shallow depth of field. Very slow, gentle camera movement, no fast cuts, relaxed unhurried motion. Never show any face: the musicians stay anonymous, faces always out of frame, turned away or lost in pure black shadow, and they do not resemble any real person. No text, no letters, no numbers, no logos, no brand names or engravings on any instrument, plain unmarked drum heads, no signs, no posters, no music stands with sheet music, no watermark, no subtitles. Anatomically correct hands with five fingers.\n\nThe shot opens directly on this framing. Side close-up of fingers slowly pressing the valves of a trumpet that has a harmon mute in its bell, cold blue light from one side, deep shadows. Tight framing on the hands and the instrument only: the musician's head, face and shoulders stay outside the frame for the whole shot. The horn is a brass trumpet with three piston valves and a straight flared bell, not a saxophone, not a trombone. The trumpet has a metal harmon wah-wah mute pressed into its bell: a round polished metal mute with a small cup at its center, filling the bell opening.\n\nStatic, slow focus pull.\n\nAudio: quiet room tone of a small dark jazz club, faint air and soft rustle. No music, no speech, no voices."
+  },
+  {
+   "id": "perf_theme2_03",
+   "section": "theme2",
+   "section_zh": "小號第二主題（harmon 弱音器）",
+   "lead": "trumpet",
+   "trumpet": "harmon",
+   "music_start": 189.31,
+   "music_end": 198.621,
+   "music_sec": 9.31,
+   "desc_zh": "空台上的小號手背影，藍色單一光束",
+   "look": "A lone trumpeter seen from behind on an empty dark stage, playing a muted trumpet into one narrow cold blue spotlight, a black silhouette with a faint rim of light",
+   "camera": "Static long lens.",
+   "people": "silhouette",
+   "instruments": [
+    "trumpet",
+    "harmon"
+   ],
+   "seed": 17603,
+   "gen_sec": 11.5,
+   "head": 1.0,
+   "prompt": "Late-night jazz club performance, like a 1950s cool-jazz record session photographed on the bandstand. Shot on 35mm film, heavy film grain, almost monochrome: faded, strongly desaturated colors, only a faint hint of amber and cold teal, deep blacks, soft halation, haze of smoke in the stage light. Shallow depth of field. Very slow, gentle camera movement, no fast cuts, relaxed unhurried motion. Never show any face: the musicians stay anonymous, faces always out of frame, turned away or lost in pure black shadow, and they do not resemble any real person. No text, no letters, no numbers, no logos, no brand names or engravings on any instrument, plain unmarked drum heads, no signs, no posters, no music stands with sheet music, no watermark, no subtitles. Anatomically correct hands with five fingers.\n\nThe shot opens directly on this framing. A lone trumpeter seen from behind on an empty dark stage, playing a muted trumpet into one narrow cold blue spotlight, a black silhouette with a faint rim of light. The musician is a dark featureless silhouette against strong backlight, seen from behind or from the back three-quarter, the head turned away and lost in black shadow; no face, no facial features are ever visible, no other people. The horn is a brass trumpet with three piston valves and a straight flared bell, not a saxophone, not a trombone. The trumpet has a metal harmon wah-wah mute pressed into its bell: a round polished metal mute with a small cup at its center, filling the bell opening.\n\nStatic long lens.\n\nAudio: quiet room tone of a small dark jazz club, faint air and soft rustle. No music, no speech, no voices."
+  },
+  {
+   "id": "perf_theme2_04",
+   "section": "theme2",
+   "section_zh": "小號第二主題（harmon 弱音器）",
+   "lead": "trumpet",
+   "trumpet": "harmon",
+   "music_start": 198.621,
+   "music_end": 207.931,
+   "music_sec": 9.31,
+   "desc_zh": "藍色暗處刷子慢慢畫圈",
+   "look": "Wire jazz brushes moving in very slow circles on a snare drum in cold blue darkness, barely lit",
+   "camera": "Static low angle.",
+   "people": "hands",
+   "instruments": [
+    "drums"
+   ],
+   "seed": 17604,
+   "gen_sec": 11.5,
+   "head": 1.0,
+   "prompt": "Late-night jazz club performance, like a 1950s cool-jazz record session photographed on the bandstand. Shot on 35mm film, heavy film grain, almost monochrome: faded, strongly desaturated colors, only a faint hint of amber and cold teal, deep blacks, soft halation, haze of smoke in the stage light. Shallow depth of field. Very slow, gentle camera movement, no fast cuts, relaxed unhurried motion. Never show any face: the musicians stay anonymous, faces always out of frame, turned away or lost in pure black shadow, and they do not resemble any real person. No text, no letters, no numbers, no logos, no brand names or engravings on any instrument, plain unmarked drum heads, no signs, no posters, no music stands with sheet music, no watermark, no subtitles. Anatomically correct hands with five fingers.\n\nThe shot opens directly on this framing. Wire jazz brushes moving in very slow circles on a snare drum in cold blue darkness, barely lit. Tight framing on the hands and the instrument only: the musician's head, face and shoulders stay outside the frame for the whole shot. The drummer holds wire jazz brushes, not drumsticks; a small jazz kit with a snare drum, hi-hat and ride cymbal.\n\nStatic low angle.\n\nAudio: quiet room tone of a small dark jazz club, faint air and soft rustle. No music, no speech, no voices."
+  },
+  {
+   "id": "perf_link_01",
+   "section": "link",
+   "section_zh": "回主題的過門",
+   "lead": "piano",
+   "trumpet": null,
+   "music_start": 207.931,
+   "music_end": 217.241,
+   "music_sec": 9.31,
+   "desc_zh": "刷子輕點 hi-hat，暖光回來",
+   "look": "A wire jazz brush tapping the closed hi-hat cymbals softly, the bronze edges catching the first returning warm light",
+   "camera": "Static macro, slow drift.",
+   "people": "hands",
+   "instruments": [
+    "drums"
+   ],
+   "seed": 17701,
+   "gen_sec": 11.5,
+   "head": 1.0,
+   "prompt": "Late-night jazz club performance, like a 1950s cool-jazz record session photographed on the bandstand. Shot on 35mm film, heavy film grain, almost monochrome: faded, strongly desaturated colors, only a faint hint of amber and cold teal, deep blacks, soft halation, haze of smoke in the stage light. Shallow depth of field. Very slow, gentle camera movement, no fast cuts, relaxed unhurried motion. Never show any face: the musicians stay anonymous, faces always out of frame, turned away or lost in pure black shadow, and they do not resemble any real person. No text, no letters, no numbers, no logos, no brand names or engravings on any instrument, plain unmarked drum heads, no signs, no posters, no music stands with sheet music, no watermark, no subtitles. Anatomically correct hands with five fingers.\n\nThe shot opens directly on this framing. A wire jazz brush tapping the closed hi-hat cymbals softly, the bronze edges catching the first returning warm light. Tight framing on the hands and the instrument only: the musician's head, face and shoulders stay outside the frame for the whole shot. The drummer holds wire jazz brushes, not drumsticks; a small jazz kit with a snare drum, hi-hat and ride cymbal.\n\nStatic macro, slow drift.\n\nAudio: quiet room tone of a small dark jazz club, faint air and soft rustle. No music, no speech, no voices."
+  },
+  {
+   "id": "perf_return_01",
+   "section": "return",
+   "section_zh": "回到主題",
+   "lead": "trumpet",
+   "trumpet": "open",
+   "music_start": 217.241,
+   "music_end": 227.327,
+   "music_sec": 10.086,
+   "desc_zh": "暖光下小號手指按鍵",
+   "look": "Side close-up of a trumpet being played, fingers pressing the valves, warm golden stage light returning on the brass, haze glowing",
+   "camera": "Slow lateral drift.",
+   "people": "hands",
+   "instruments": [
+    "trumpet"
+   ],
+   "seed": 17801,
+   "gen_sec": 11.5,
+   "head": 1.0,
+   "prompt": "Late-night jazz club performance, like a 1950s cool-jazz record session photographed on the bandstand. Shot on 35mm film, heavy film grain, almost monochrome: faded, strongly desaturated colors, only a faint hint of amber and cold teal, deep blacks, soft halation, haze of smoke in the stage light. Shallow depth of field. Very slow, gentle camera movement, no fast cuts, relaxed unhurried motion. Never show any face: the musicians stay anonymous, faces always out of frame, turned away or lost in pure black shadow, and they do not resemble any real person. No text, no letters, no numbers, no logos, no brand names or engravings on any instrument, plain unmarked drum heads, no signs, no posters, no music stands with sheet music, no watermark, no subtitles. Anatomically correct hands with five fingers.\n\nThe shot opens directly on this framing. Side close-up of a trumpet being played, fingers pressing the valves, warm golden stage light returning on the brass, haze glowing. Tight framing on the hands and the instrument only: the musician's head, face and shoulders stay outside the frame for the whole shot. The horn is a brass trumpet with three piston valves and a straight flared bell, not a saxophone, not a trombone.\n\nSlow lateral drift.\n\nAudio: quiet room tone of a small dark jazz club, faint air and soft rustle. No music, no speech, no voices."
+  },
+  {
+   "id": "perf_return_02",
+   "section": "return",
+   "section_zh": "回到主題",
+   "lead": "trumpet",
+   "trumpet": "open",
+   "music_start": 227.327,
+   "music_end": 237.413,
+   "music_sec": 10.086,
+   "desc_zh": "暖色三人同框遠景剪影",
+   "look": "Wide view from the back of a small jazz club: trumpeter, pianist at a grand piano and upright bass player performing together as backlit silhouettes in warm golden haze",
+   "camera": "Very slow pull-back.",
+   "people": "band",
+   "instruments": [
+    "trumpet",
+    "piano",
+    "bass",
+    "drums"
+   ],
+   "seed": 17802,
+   "gen_sec": 11.5,
+   "head": 1.0,
+   "prompt": "Late-night jazz club performance, like a 1950s cool-jazz record session photographed on the bandstand. Shot on 35mm film, heavy film grain, almost monochrome: faded, strongly desaturated colors, only a faint hint of amber and cold teal, deep blacks, soft halation, haze of smoke in the stage light. Shallow depth of field. Very slow, gentle camera movement, no fast cuts, relaxed unhurried motion. Never show any face: the musicians stay anonymous, faces always out of frame, turned away or lost in pure black shadow, and they do not resemble any real person. No text, no letters, no numbers, no logos, no brand names or engravings on any instrument, plain unmarked drum heads, no signs, no posters, no music stands with sheet music, no watermark, no subtitles. Anatomically correct hands with five fingers.\n\nThe shot opens directly on this framing. Wide view from the back of a small jazz club: trumpeter, pianist at a grand piano and upright bass player performing together as backlit silhouettes in warm golden haze. The musicians are small dark featureless silhouettes against hazy backlight, seen from the back of the dark room; no faces or facial features visible, no audience in focus. The horn is a brass trumpet with three piston valves and a straight flared bell, not a saxophone, not a trombone. The piano is a black grand piano with black and white keys in the correct pattern. The bass is a large upright acoustic double bass standing on its endpin, played by plucking the gut strings with the fingers, no bow; not an electric bass guitar. The drummer holds wire jazz brushes, not drumsticks; a small jazz kit with a snare drum, hi-hat and ride cymbal.\n\nVery slow pull-back.\n\nAudio: quiet room tone of a small dark jazz club, faint air and soft rustle. No music, no speech, no voices."
+  },
+  {
+   "id": "perf_return_03",
+   "section": "return",
+   "section_zh": "回到主題",
+   "lead": "trumpet",
+   "trumpet": "open",
+   "music_start": 237.413,
+   "music_end": 247.5,
+   "music_sec": 10.086,
+   "desc_zh": "bass two-feel 撥弦",
+   "look": "Close-up of a hand plucking the strings of an upright double bass in a relaxed two-beat feel, warm amber light on the wood",
+   "camera": "Static, soft focus.",
+   "people": "hands",
+   "instruments": [
+    "bass"
+   ],
+   "seed": 17803,
+   "gen_sec": 11.5,
+   "head": 1.0,
+   "prompt": "Late-night jazz club performance, like a 1950s cool-jazz record session photographed on the bandstand. Shot on 35mm film, heavy film grain, almost monochrome: faded, strongly desaturated colors, only a faint hint of amber and cold teal, deep blacks, soft halation, haze of smoke in the stage light. Shallow depth of field. Very slow, gentle camera movement, no fast cuts, relaxed unhurried motion. Never show any face: the musicians stay anonymous, faces always out of frame, turned away or lost in pure black shadow, and they do not resemble any real person. No text, no letters, no numbers, no logos, no brand names or engravings on any instrument, plain unmarked drum heads, no signs, no posters, no music stands with sheet music, no watermark, no subtitles. Anatomically correct hands with five fingers.\n\nThe shot opens directly on this framing. Close-up of a hand plucking the strings of an upright double bass in a relaxed two-beat feel, warm amber light on the wood. Tight framing on the hands and the instrument only: the musician's head, face and shoulders stay outside the frame for the whole shot. The bass is a large upright acoustic double bass standing on its endpin, played by plucking the gut strings with the fingers, no bow; not an electric bass guitar.\n\nStatic, soft focus.\n\nAudio: quiet room tone of a small dark jazz club, faint air and soft rustle. No music, no speech, no voices."
+  },
+  {
+   "id": "perf_return_04",
+   "section": "return",
+   "section_zh": "回到主題",
+   "lead": "trumpet",
+   "trumpet": "open",
+   "music_start": 247.5,
+   "music_end": 257.586,
+   "music_sec": 10.086,
+   "desc_zh": "小號喇叭口側影，暖色逆光",
+   "look": "The trumpet bell in profile while being played, backlit by warm golden light, smoke glowing around the rim",
+   "camera": "Very slow push-in.",
+   "people": "hands",
+   "instruments": [
+    "trumpet"
+   ],
+   "seed": 17804,
+   "gen_sec": 11.5,
+   "head": 1.0,
+   "prompt": "Late-night jazz club performance, like a 1950s cool-jazz record session photographed on the bandstand. Shot on 35mm film, heavy film grain, almost monochrome: faded, strongly desaturated colors, only a faint hint of amber and cold teal, deep blacks, soft halation, haze of smoke in the stage light. Shallow depth of field. Very slow, gentle camera movement, no fast cuts, relaxed unhurried motion. Never show any face: the musicians stay anonymous, faces always out of frame, turned away or lost in pure black shadow, and they do not resemble any real person. No text, no letters, no numbers, no logos, no brand names or engravings on any instrument, plain unmarked drum heads, no signs, no posters, no music stands with sheet music, no watermark, no subtitles. Anatomically correct hands with five fingers.\n\nThe shot opens directly on this framing. The trumpet bell in profile while being played, backlit by warm golden light, smoke glowing around the rim. Tight framing on the hands and the instrument only: the musician's head, face and shoulders stay outside the frame for the whole shot. The horn is a brass trumpet with three piston valves and a straight flared bell, not a saxophone, not a trombone.\n\nVery slow push-in.\n\nAudio: quiet room tone of a small dark jazz club, faint air and soft rustle. No music, no speech, no voices."
+  },
+  {
+   "id": "perf_coda_01",
+   "section": "coda",
+   "section_zh": "尾聲（漸慢、下屬變格、延長和弦）",
+   "lead": "trumpet",
+   "trumpet": "open",
+   "music_start": 257.586,
+   "music_end": 266.76,
+   "music_sec": 9.174,
+   "desc_zh": "小號手指緩慢按鍵（漸慢）",
+   "look": "Close-up of trumpet valves pressed very slowly, the fingers lingering, dim warm light fading",
+   "camera": "Static, slow focus breathing.",
+   "people": "hands",
+   "instruments": [
+    "trumpet"
+   ],
+   "seed": 17901,
+   "gen_sec": 11.5,
+   "head": 1.0,
+   "prompt": "Late-night jazz club performance, like a 1950s cool-jazz record session photographed on the bandstand. Shot on 35mm film, heavy film grain, almost monochrome: faded, strongly desaturated colors, only a faint hint of amber and cold teal, deep blacks, soft halation, haze of smoke in the stage light. Shallow depth of field. Very slow, gentle camera movement, no fast cuts, relaxed unhurried motion. Never show any face: the musicians stay anonymous, faces always out of frame, turned away or lost in pure black shadow, and they do not resemble any real person. No text, no letters, no numbers, no logos, no brand names or engravings on any instrument, plain unmarked drum heads, no signs, no posters, no music stands with sheet music, no watermark, no subtitles. Anatomically correct hands with five fingers.\n\nThe shot opens directly on this framing. Close-up of trumpet valves pressed very slowly, the fingers lingering, dim warm light fading. Tight framing on the hands and the instrument only: the musician's head, face and shoulders stay outside the frame for the whole shot. The horn is a brass trumpet with three piston valves and a straight flared bell, not a saxophone, not a trombone.\n\nStatic, slow focus breathing.\n\nAudio: quiet room tone of a small dark jazz club, faint air and soft rustle. No music, no speech, no voices."
+  },
+  {
+   "id": "perf_coda_02",
+   "section": "coda",
+   "section_zh": "尾聲（漸慢、下屬變格、延長和弦）",
+   "lead": "trumpet",
+   "trumpet": "open",
+   "music_start": 266.76,
+   "music_end": 275.935,
+   "music_sec": 9.174,
+   "desc_zh": "鋼琴雙手按住和弦",
+   "look": "Close-up of two hands holding down a soft final chord on the keys of a grand piano, the sustain ringing, dim amber light",
+   "camera": "Very slow drift.",
+   "people": "hands",
+   "instruments": [
+    "piano"
+   ],
+   "seed": 17902,
+   "gen_sec": 11.5,
+   "head": 1.0,
+   "prompt": "Late-night jazz club performance, like a 1950s cool-jazz record session photographed on the bandstand. Shot on 35mm film, heavy film grain, almost monochrome: faded, strongly desaturated colors, only a faint hint of amber and cold teal, deep blacks, soft halation, haze of smoke in the stage light. Shallow depth of field. Very slow, gentle camera movement, no fast cuts, relaxed unhurried motion. Never show any face: the musicians stay anonymous, faces always out of frame, turned away or lost in pure black shadow, and they do not resemble any real person. No text, no letters, no numbers, no logos, no brand names or engravings on any instrument, plain unmarked drum heads, no signs, no posters, no music stands with sheet music, no watermark, no subtitles. Anatomically correct hands with five fingers.\n\nThe shot opens directly on this framing. Close-up of two hands holding down a soft final chord on the keys of a grand piano, the sustain ringing, dim amber light. Tight framing on the hands and the instrument only: the musician's head, face and shoulders stay outside the frame for the whole shot. The piano is a black grand piano with black and white keys in the correct pattern.\n\nVery slow drift.\n\nAudio: quiet room tone of a small dark jazz club, faint air and soft rustle. No music, no speech, no voices."
+  },
+  {
+   "id": "perf_coda_03",
+   "section": "coda",
+   "section_zh": "尾聲（漸慢、下屬變格、延長和弦）",
+   "lead": "trumpet",
+   "trumpet": "open",
+   "music_start": 275.935,
+   "music_end": 285.11,
+   "music_sec": 9.174,
+   "desc_zh": "bass 讓低音延長",
+   "look": "Close-up of a hand on the strings of an upright double bass letting a low note ring, the strings still vibrating, dim light",
+   "camera": "Static macro.",
+   "people": "hands",
+   "instruments": [
+    "bass"
+   ],
+   "seed": 17903,
+   "gen_sec": 11.5,
+   "head": 1.0,
+   "prompt": "Late-night jazz club performance, like a 1950s cool-jazz record session photographed on the bandstand. Shot on 35mm film, heavy film grain, almost monochrome: faded, strongly desaturated colors, only a faint hint of amber and cold teal, deep blacks, soft halation, haze of smoke in the stage light. Shallow depth of field. Very slow, gentle camera movement, no fast cuts, relaxed unhurried motion. Never show any face: the musicians stay anonymous, faces always out of frame, turned away or lost in pure black shadow, and they do not resemble any real person. No text, no letters, no numbers, no logos, no brand names or engravings on any instrument, plain unmarked drum heads, no signs, no posters, no music stands with sheet music, no watermark, no subtitles. Anatomically correct hands with five fingers.\n\nThe shot opens directly on this framing. Close-up of a hand on the strings of an upright double bass letting a low note ring, the strings still vibrating, dim light. Tight framing on the hands and the instrument only: the musician's head, face and shoulders stay outside the frame for the whole shot. The bass is a large upright acoustic double bass standing on its endpin, played by plucking the gut strings with the fingers, no bow; not an electric bass guitar.\n\nStatic macro.\n\nAudio: quiet room tone of a small dark jazz club, faint air and soft rustle. No music, no speech, no voices."
+  },
+  {
+   "id": "perf_coda_04",
+   "section": "coda",
+   "section_zh": "尾聲（漸慢、下屬變格、延長和弦）",
+   "lead": "trumpet",
+   "trumpet": "open",
+   "music_start": 285.11,
+   "music_end": 294.284,
+   "music_sec": 9.174,
+   "desc_zh": "刷子最後一次掃過後停下",
+   "look": "Wire jazz brushes making one last slow sweep across a snare drum, then coming to rest on the drum head, dim light",
+   "camera": "Static low angle.",
+   "people": "hands",
+   "instruments": [
+    "drums"
+   ],
+   "seed": 17904,
+   "gen_sec": 11.5,
+   "head": 1.0,
+   "prompt": "Late-night jazz club performance, like a 1950s cool-jazz record session photographed on the bandstand. Shot on 35mm film, heavy film grain, almost monochrome: faded, strongly desaturated colors, only a faint hint of amber and cold teal, deep blacks, soft halation, haze of smoke in the stage light. Shallow depth of field. Very slow, gentle camera movement, no fast cuts, relaxed unhurried motion. Never show any face: the musicians stay anonymous, faces always out of frame, turned away or lost in pure black shadow, and they do not resemble any real person. No text, no letters, no numbers, no logos, no brand names or engravings on any instrument, plain unmarked drum heads, no signs, no posters, no music stands with sheet music, no watermark, no subtitles. Anatomically correct hands with five fingers.\n\nThe shot opens directly on this framing. Wire jazz brushes making one last slow sweep across a snare drum, then coming to rest on the drum head, dim light. Tight framing on the hands and the instrument only: the musician's head, face and shoulders stay outside the frame for the whole shot. The drummer holds wire jazz brushes, not drumsticks; a small jazz kit with a snare drum, hi-hat and ride cymbal.\n\nStatic low angle.\n\nAudio: quiet room tone of a small dark jazz club, faint air and soft rustle. No music, no speech, no voices."
+  },
+  {
+   "id": "perf_coda_05",
+   "section": "coda",
+   "section_zh": "尾聲（漸慢、下屬變格、延長和弦）",
+   "lead": "trumpet",
+   "trumpet": "open",
+   "music_start": 294.284,
+   "music_end": 303.458,
+   "music_sec": 9.174,
+   "desc_zh": "小號手背影吹完最後一音、放下小號",
+   "look": "A trumpeter seen from behind holding a long last note, then slowly lowering the trumpet, a black silhouette against a dimming amber spotlight",
+   "camera": "Static long lens.",
+   "people": "silhouette",
+   "instruments": [
+    "trumpet"
+   ],
+   "seed": 17905,
+   "gen_sec": 11.5,
+   "head": 1.0,
+   "prompt": "Late-night jazz club performance, like a 1950s cool-jazz record session photographed on the bandstand. Shot on 35mm film, heavy film grain, almost monochrome: faded, strongly desaturated colors, only a faint hint of amber and cold teal, deep blacks, soft halation, haze of smoke in the stage light. Shallow depth of field. Very slow, gentle camera movement, no fast cuts, relaxed unhurried motion. Never show any face: the musicians stay anonymous, faces always out of frame, turned away or lost in pure black shadow, and they do not resemble any real person. No text, no letters, no numbers, no logos, no brand names or engravings on any instrument, plain unmarked drum heads, no signs, no posters, no music stands with sheet music, no watermark, no subtitles. Anatomically correct hands with five fingers.\n\nThe shot opens directly on this framing. A trumpeter seen from behind holding a long last note, then slowly lowering the trumpet, a black silhouette against a dimming amber spotlight. The musician is a dark featureless silhouette against strong backlight, seen from behind or from the back three-quarter, the head turned away and lost in black shadow; no face, no facial features are ever visible, no other people. The horn is a brass trumpet with three piston valves and a straight flared bell, not a saxophone, not a trombone.\n\nStatic long lens.\n\nAudio: quiet room tone of a small dark jazz club, faint air and soft rustle. No music, no speech, no voices."
+  },
+  {
+   "id": "perf_coda_06",
+   "section": "coda",
+   "section_zh": "尾聲（漸慢、下屬變格、延長和弦）",
+   "lead": "trumpet",
+   "trumpet": "open",
+   "music_start": 303.458,
+   "music_end": 312.633,
+   "music_sec": 9.174,
+   "desc_zh": "遠景：最後延長和弦，舞台燈漸暗",
+   "look": "Wide view of the small stage from the back of the dark club: the trio and drummer as faint silhouettes holding the final chord while the stage light slowly dims toward darkness",
+   "camera": "Very slow pull-back, fading toward black.",
+   "people": "band",
+   "instruments": [
+    "trumpet",
+    "piano",
+    "bass",
+    "drums"
+   ],
+   "seed": 17906,
+   "gen_sec": 11.5,
+   "head": 1.0,
+   "prompt": "Late-night jazz club performance, like a 1950s cool-jazz record session photographed on the bandstand. Shot on 35mm film, heavy film grain, almost monochrome: faded, strongly desaturated colors, only a faint hint of amber and cold teal, deep blacks, soft halation, haze of smoke in the stage light. Shallow depth of field. Very slow, gentle camera movement, no fast cuts, relaxed unhurried motion. Never show any face: the musicians stay anonymous, faces always out of frame, turned away or lost in pure black shadow, and they do not resemble any real person. No text, no letters, no numbers, no logos, no brand names or engravings on any instrument, plain unmarked drum heads, no signs, no posters, no music stands with sheet music, no watermark, no subtitles. Anatomically correct hands with five fingers.\n\nThe shot opens directly on this framing. Wide view of the small stage from the back of the dark club: the trio and drummer as faint silhouettes holding the final chord while the stage light slowly dims toward darkness. The musicians are small dark featureless silhouettes against hazy backlight, seen from the back of the dark room; no faces or facial features visible, no audience in focus. The horn is a brass trumpet with three piston valves and a straight flared bell, not a saxophone, not a trombone. The piano is a black grand piano with black and white keys in the correct pattern. The bass is a large upright acoustic double bass standing on its endpin, played by plucking the gut strings with the fingers, no bow; not an electric bass guitar. The drummer holds wire jazz brushes, not drumsticks; a small jazz kit with a snare drum, hi-hat and ride cymbal.\n\nVery slow pull-back, fading toward black.\n\nAudio: quiet room tone of a small dark jazz club, faint air and soft rustle. No music, no speech, no voices."
+  }
+ ],
+ "notes": [
+  "全部 t2v；剪接時從 head 秒之後取用。",
+  "成片上方 1920×600 寬帶：主體在垂直中間帶；16:9 片段裁掉上下各約 23%。",
+  "畫面只拍手、樂器、背影、剪影；禁止人臉、文字、品牌字。"
+ ]
+}

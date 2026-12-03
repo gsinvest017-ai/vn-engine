@@ -1,0 +1,63 @@
+// 爵士刷子 v2 候選「fs」：Frankensnare 重組：14d top 掃刷 ＋ 20" poplar 一般刷點（top），去掉 oh／btm
+// 自動產生：projects/kalliwoda-jazz/sound/make_brush_v2.py build；樣本 Karoryfer Samples – Frankensnare (CC0)
+// key 24/25 掃刷（note-off 釋放）、37 ghost 刷點、38 刷點
+<control>
+default_path=../../_assets/lib/
+
+<global>
+pitch_keytrack=0
+
+// 掃刷 soft 層（vel 40→100 淡出）
+<group> lokey=24 hikey=25 loop_mode=no_loop ampeg_attack=0.16 ampeg_sustain=100 ampeg_release=0.35 amp_veltrack=70 offset_random=120000 volume=28.7 xfout_lovel=40 xfout_hivel=100 seq_length=4
+<region> sample=frankensnare/Samples/14d_brush/top/stir_dl1_rr1.wav seq_position=1
+<region> sample=frankensnare/Samples/14d_brush/top/stir_dl1_rr2.wav seq_position=2
+<region> sample=frankensnare/Samples/14d_brush/top/stir_dl1_rr3.wav seq_position=3
+<region> sample=frankensnare/Samples/14d_brush/top/stir_dl1_rr4.wav seq_position=4
+// 掃刷 loud 層（vel 40→100 淡入）
+<group> lokey=24 hikey=25 loop_mode=no_loop ampeg_attack=0.16 ampeg_sustain=100 ampeg_release=0.35 amp_veltrack=70 offset_random=120000 volume=19.5 lovel=40 xfin_lovel=40 xfin_hivel=100 seq_length=4
+<region> sample=frankensnare/Samples/14d_brush/top/stir_dl3_rr1.wav seq_position=1
+<region> sample=frankensnare/Samples/14d_brush/top/stir_dl3_rr2.wav seq_position=2
+<region> sample=frankensnare/Samples/14d_brush/top/stir_dl3_rr3.wav seq_position=3
+<region> sample=frankensnare/Samples/14d_brush/top/stir_dl3_rr4.wav seq_position=4
+// 刷點（只用 top 麥克風；包絡剪掉響弦尾巴）
+<group> key=38 lovel=1 hivel=18 loop_mode=one_shot amp_veltrack=60 volume=-4.3 ampeg_hold=0.03 ampeg_decay=0.45 ampeg_sustain=0 seq_length=4
+<region> sample=frankensnare/Samples/20_brush/top/sn_vl1_rr1.flac seq_position=1
+<region> sample=frankensnare/Samples/20_brush/top/sn_vl1_rr2.flac seq_position=2
+<region> sample=frankensnare/Samples/20_brush/top/sn_vl1_rr3.flac seq_position=3
+<region> sample=frankensnare/Samples/20_brush/top/sn_vl1_rr4.flac seq_position=4
+<group> key=38 lovel=19 hivel=36 loop_mode=one_shot amp_veltrack=60 volume=-4.3 ampeg_hold=0.03 ampeg_decay=0.45 ampeg_sustain=0 seq_length=4
+<region> sample=frankensnare/Samples/20_brush/top/sn_vl2_rr1.flac seq_position=1
+<region> sample=frankensnare/Samples/20_brush/top/sn_vl2_rr2.flac seq_position=2
+<region> sample=frankensnare/Samples/20_brush/top/sn_vl2_rr3.flac seq_position=3
+<region> sample=frankensnare/Samples/20_brush/top/sn_vl2_rr4.flac seq_position=4
+<group> key=38 lovel=37 hivel=54 loop_mode=one_shot amp_veltrack=60 volume=-4.3 ampeg_hold=0.03 ampeg_decay=0.45 ampeg_sustain=0 seq_length=4
+<region> sample=frankensnare/Samples/20_brush/top/sn_vl3_rr1.flac seq_position=1
+<region> sample=frankensnare/Samples/20_brush/top/sn_vl3_rr2.flac seq_position=2
+<region> sample=frankensnare/Samples/20_brush/top/sn_vl3_rr3.flac seq_position=3
+<region> sample=frankensnare/Samples/20_brush/top/sn_vl3_rr4.flac seq_position=4
+<group> key=38 lovel=55 hivel=72 loop_mode=one_shot amp_veltrack=60 volume=-4.3 ampeg_hold=0.03 ampeg_decay=0.45 ampeg_sustain=0 seq_length=4
+<region> sample=frankensnare/Samples/20_brush/top/sn_vl4_rr1.flac seq_position=1
+<region> sample=frankensnare/Samples/20_brush/top/sn_vl4_rr2.flac seq_position=2
+<region> sample=frankensnare/Samples/20_brush/top/sn_vl4_rr3.flac seq_position=3
+<region> sample=frankensnare/Samples/20_brush/top/sn_vl4_rr4.flac seq_position=4
+<group> key=38 lovel=73 hivel=90 loop_mode=one_shot amp_veltrack=60 volume=-4.3 ampeg_hold=0.03 ampeg_decay=0.45 ampeg_sustain=0 seq_length=4
+<region> sample=frankensnare/Samples/20_brush/top/sn_vl5_rr1.flac seq_position=1
+<region> sample=frankensnare/Samples/20_brush/top/sn_vl5_rr2.flac seq_position=2
+<region> sample=frankensnare/Samples/20_brush/top/sn_vl5_rr3.flac seq_position=3
+<region> sample=frankensnare/Samples/20_brush/top/sn_vl5_rr4.flac seq_position=4
+<group> key=38 lovel=91 hivel=108 loop_mode=one_shot amp_veltrack=60 volume=-4.3 ampeg_hold=0.03 ampeg_decay=0.45 ampeg_sustain=0 seq_length=4
+<region> sample=frankensnare/Samples/20_brush/top/sn_vl6_rr1.flac seq_position=1
+<region> sample=frankensnare/Samples/20_brush/top/sn_vl6_rr2.flac seq_position=2
+<region> sample=frankensnare/Samples/20_brush/top/sn_vl6_rr3.flac seq_position=3
+<region> sample=frankensnare/Samples/20_brush/top/sn_vl6_rr4.flac seq_position=4
+<group> key=38 lovel=109 hivel=127 loop_mode=one_shot amp_veltrack=60 volume=-4.3 ampeg_hold=0.03 ampeg_decay=0.45 ampeg_sustain=0 seq_length=4
+<region> sample=frankensnare/Samples/20_brush/top/sn_vl7_rr1.flac seq_position=1
+<region> sample=frankensnare/Samples/20_brush/top/sn_vl7_rr2.flac seq_position=2
+<region> sample=frankensnare/Samples/20_brush/top/sn_vl7_rr3.flac seq_position=3
+<region> sample=frankensnare/Samples/20_brush/top/sn_vl7_rr4.flac seq_position=4
+// ghost 刷點（最輕力度層）
+<group> key=37 lovel=1 hivel=127 loop_mode=one_shot amp_veltrack=40 volume=-4.9 ampeg_hold=0.02 ampeg_decay=0.3 ampeg_sustain=0 seq_length=4
+<region> sample=frankensnare/Samples/14d_brush/top/sb_vl1_rr1.flac seq_position=1
+<region> sample=frankensnare/Samples/14d_brush/top/sb_vl1_rr2.flac seq_position=2
+<region> sample=frankensnare/Samples/14d_brush/top/sb_vl1_rr3.flac seq_position=3
+<region> sample=frankensnare/Samples/14d_brush/top/sb_vl1_rr4.flac seq_position=4
