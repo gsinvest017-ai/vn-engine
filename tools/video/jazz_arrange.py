@@ -47,18 +47,19 @@ DEFAULT_PARAMS: dict = {
     "bpm": 58.0,
     "swing": 0.63,                  # 反拍八分音在拍內的相位（0.5 直、0.667 三連音）
     "trumpet": {
-        "lay_back": [0.06, 0.16],   # 每個樂句整體延後（拍）
+        "lay_back": [-0.01, 0.03],  # 每個樂句整體延後（拍）；v2.1 起小號領頭、幾乎在拍上（v1 是 0.06–0.16）
+        "long_drag": 0.0,           # 長音（≥1.5 拍）額外延後（v1 是 0.05）
         "jitter": 0.025,            # 個別音時間抖動（拍，標準差）
         "p_rhythm_variant": 0.55,   # 「三個四分音符」小節改寫節奏的機率
         "p_anticipate": 0.18,       # 樂句第一個強拍音提前到前一小節反拍
         "p_grace": 0.10,
         "p_passing": 0.30,
-        "vel_base": 60, "vel_arch": 8, "vel_min": 42, "vel_max": 76,
+        "vel_base": 63, "vel_arch": 8, "vel_min": 42, "vel_max": 76,
         "breath_gap": 0.5,          # 樂句之間至少留幾拍
         "dim_to": 58,               # 長音漸弱終點（CC11）
         "phrase_end_dim_to": 40,
         "range": [55, 79],
-        "offbeat_vel_drop": 9,      # 反拍（swing 八分音）放輕：Chet 式 back-phrasing，也讓節拍不被聽成倍速
+        "offbeat_vel_drop": 4,      # 反拍（swing 八分音）放輕（v1 是 9：Chet 式 back-phrasing，但主旋律因此缺少推進力）
         "harmon_theme2": True,
     },
     "piano": {"comp_vel": [36, 50], "p_rest": 0.12, "p_inner": 0.35, "p_fill": 0.7,
@@ -72,7 +73,8 @@ DEFAULT_PARAMS: dict = {
 }
 
 # v1 定稿（2026-09-29，arrangement/v1/）的參數：關掉 v2、掃刷力度回到 62。用它重建出來的 MIDI 與 v1 逐位元組相同。
-V1_PARAMS: dict = {"v2": {"enabled": False}, "drums": {"sweep_vel": 62}}
+V1_PARAMS: dict = {"v2": {"enabled": False}, "drums": {"sweep_vel": 62},
+                   "trumpet": {"lay_back": [0.06, 0.16], "long_drag": 0.05, "vel_base": 60, "offbeat_vel_drop": 9}}
 
 
 # ───────────────────────── 基本型別 ─────────────────────────
@@ -599,7 +601,7 @@ def humanize_trumpet(notes: list[Note], bars: list[BarInfo], rng: random.Random,
         n_ = len(ph)
         for k, n in enumerate(ph):
             jit = rng.gauss(0, T["jitter"]) if n.tag == "" else 0.0
-            drag = 0.05 if n.dur >= 1.5 else 0.0
+            drag = T.get("long_drag", 0.05) if n.dur >= 1.5 else 0.0
             n.q_start, n.q_dur = n.start, n.dur
             n.start += d + jit + drag
             pos = k / (n_ - 1) if n_ > 1 else 0.5
@@ -1046,6 +1048,12 @@ V2_DEFAULTS: dict = {
     "comp_p_plane": 0.1,         # 伴奏在 2& 先放一個半音上方的平行 voicing，再解決到下一小節的和弦
     # 鼓刷整體調小之後，尾聲只剩掃刷的小節要補回力度，否則漸慢處節拍會斷（量測到 3–4 秒的拍點空檔）
     "coda_sweep_boost": 1.6,
+    # 小號是領奏：鋼琴與刷點跟著小號實際的起音（含它的推／拖）與樂句力度走
+    "follow": True,
+    "follow_window": 0.15,       # 伴奏音與小號音的乾淨位置相差幾拍以內算「同一下」
+    "follow_delay": 0.012,       # 跟隨者比小號晚多少拍（約 12 ms）
+    "follow_dyn": 0.25,          # 力度跟隨幅度：小號力度高於／低於基準一個 vel_arch 時，伴奏 ×(1±0.25)
+    "harmon_piano_scale": 0.85,  # 小號用弱音器時鋼琴讓位
 }
 
 
@@ -1222,6 +1230,42 @@ def solo_ghosts(solo: list[Note], G: dict, rng: random.Random, lo: int) -> None:
     solo += adds
 
 
+def follow_trumpet(parts: list[list[Note]], trumpet: list[Note], bars: list[BarInfo], G: dict, T: dict,
+                   harmon_secs: set[str]) -> dict:
+    """小號領奏、其他人跟隨：把伴奏音對齊到小號的實際起音，力度跟著小號的樂句起伏。
+
+    只動有小號在吹的段落；鋼琴獨奏等沒有小號的段落不受影響。回傳統計。"""
+    import bisect
+    tr = sorted([n for n in trumpet if n.q_start is not None and not n.tag], key=lambda n: n.q_start)
+    tq = [n.q_start for n in tr]
+    sec_of = {b.index: b.section for b in bars}
+    tr_secs = {sec_of[int(n.q_start // BEATS_PER_BAR) + 1] for n in tr}
+    moved = scaled = 0
+    for part in parts:
+        for n in part:
+            if n.pitch in (KEY_SWEEP, KEY_SWEEP2):
+                continue                        # 掃刷是持續的底，不跟（鋼琴不會彈到 C1/C♯1）
+            q = n.q_start if n.q_start is not None else n.start
+            sec = sec_of.get(int(q // BEATS_PER_BAR) + 1)
+            if sec not in tr_secs or not tq:
+                continue
+            k0 = bisect.bisect_left(tq, q)
+            lead = min((tr[x] for x in (k0 - 1, k0) if 0 <= x < len(tr)), key=lambda m: abs(m.q_start - q))
+            if abs(lead.q_start - q) <= G["follow_window"]:
+                n.start += (lead.start - lead.q_start) + G["follow_delay"]
+                moved += 1
+            # 力度：以當下（或前一拍內）正在響的小號音為準
+            j = bisect.bisect_right(tq, q + 1e-6) - 1
+            if j >= 0 and tr[j].q_start + max(tr[j].q_dur or tr[j].dur, 1.0) >= q:
+                norm = max(-1.0, min(1.0, (tr[j].vel - T["vel_base"]) / max(1, T["vel_arch"])))
+                k = 1 + G["follow_dyn"] * norm
+                if sec in harmon_secs:
+                    k *= G["harmon_piano_scale"] if n.pitch not in (KEY_SWEEP, KEY_SWEEP2, KEY_TAP, KEY_GHOST) else 1.0
+                n.vel = int(max(8, min(110, round(n.vel * k))))
+                scaled += 1
+    return {"moved": moved, "scaled": scaled}
+
+
 def fill_outside(fills: list[Note], G: dict, rng: random.Random) -> int:
     """鋼琴回應短句：除了最後一音之外整句平移半音（最後一音本來就落在和弦音上＝解決）。"""
     groups: list[list[Note]] = []
@@ -1389,6 +1433,9 @@ def build(seed: int = 7, params: dict | None = None, score_dir: Path | None = No
         for n in brush:
             if n.pitch in (KEY_SWEEP, KEY_SWEEP2) and int((n.q_start or n.start) // BEATS_PER_BAR) + 1 in sweep_only:
                 n.vel = min(110, int(round(n.vel * G["coda_sweep_boost"])))
+        if G["follow"]:
+            harmon_secs = {s["name"] for s in PLAN if s.get("trumpet") == "harmon" and P["trumpet"]["harmon_theme2"]}
+            v2_log["follow"] = follow_trumpet([piano, brush], trumpet, bars, G, P["trumpet"], harmon_secs)
 
     # 寫入 MIDI
     mb = jr.MidiBuilder(bpm=P["bpm"], time_sig=(3, 4))

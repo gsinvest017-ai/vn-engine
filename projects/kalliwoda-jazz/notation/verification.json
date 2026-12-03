@@ -631,8 +631,8 @@
    "midi_notes": 249,
    "matched_same_pitch_within_1_beat": 249,
    "match_rate": 1.0,
-   "within_half_beat": 0.992,
-   "median_humanize_offset_beats": 0.14,
+   "within_half_beat": 1.0,
+   "median_humanize_offset_beats": 0.031,
    "score_notes": 249
   },
   "bass": {
@@ -648,7 +648,7 @@
    "matched_same_pitch_within_1_beat": 716,
    "match_rate": 1.0,
    "within_half_beat": 0.9958,
-   "median_humanize_offset_beats": 0.03,
+   "median_humanize_offset_beats": 0.044,
    "score_notes": 716
   }
  }

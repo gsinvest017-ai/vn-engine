@@ -5,15 +5,16 @@
   "swing": 0.63,
   "trumpet": {
    "lay_back": [
-    0.06,
-    0.16
+    -0.01,
+    0.03
    ],
+   "long_drag": 0.0,
    "jitter": 0.025,
    "p_rhythm_variant": 0.55,
    "p_anticipate": 0.18,
    "p_grace": 0.1,
    "p_passing": 0.3,
-   "vel_base": 60,
+   "vel_base": 63,
    "vel_arch": 8,
    "vel_min": 42,
    "vel_max": 76,
@@ -24,7 +25,7 @@
     55,
     79
    ],
-   "offbeat_vel_drop": 9,
+   "offbeat_vel_drop": 4,
    "harmon_theme2": true
   },
   "piano": {
@@ -75,7 +76,7 @@
    "enabled": true
   }
  },
- "total_s": 312.641,
+ "total_s": 312.633,
  "midi": "kalliwoda_ballad.mid",
  "note": "秒數：各段起點來自 MIDI tempo map（渲染從 0 秒開始、無位移）；最後一段終點＝實際混音長度",
  "credits": {
@@ -343,7 +344,7 @@
    "name": "coda",
    "label": "尾聲（漸慢、下屬變格、延長和弦）",
    "start_s": 257.586,
-   "end_s": 312.641,
+   "end_s": 312.633,
    "bars": [
     84,
     96
@@ -440,12 +441,16 @@
    38,
    40,
    44
-  ]
+  ],
+  "follow": {
+   "moved": 348,
+   "scaled": 606
+  }
  },
  "mix_lufs": -16.01,
  "mix_true_peak_dbtp": -1.17,
  "check_trumpet_first_onset_s": {
-  "measured": 24.946,
+  "measured": 24.855,
   "section_start": 24.828
  }
 }

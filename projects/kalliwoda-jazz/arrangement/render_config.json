@@ -5,7 +5,7 @@
   {
    "name": "trumpet",
    "midi_track": "trumpet",
-   "sfz": "../sound/sfz/trumpet_chet_combo.sfz",
+   "sfz": "../sound/sfz/trumpet_chet_combo_v2.sfz",
    "gain_db": 14.0,
    "pan": -0.12,
    "reverb_send": 0.3,

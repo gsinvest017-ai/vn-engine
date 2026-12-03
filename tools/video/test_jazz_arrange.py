@@ -182,7 +182,7 @@ def test_clean_events_are_unhumanized(built):
     tr = [n for n in ev["parts"]["trumpet"] if n["tag"] == ""]
     assert tr and all(on_grid(n["q_start"]) for n in tr)
     lag = [n["start"] - n["q_start"] for n in tr]
-    assert 0.04 < float(np.median(lag)) < 0.25                     # 人性化只在 start，q_start 是乾淨的
+    assert abs(float(np.median(lag))) < 0.05                         # v2.1：小號領頭，幾乎在拍上
     for part in ("bass", "brush", "hihat"):
         ns = [n for n in ev["parts"][part] if n["tag"] == ""]
         assert all(on_grid(n["q_start"]) for n in ns), part
@@ -209,8 +209,8 @@ def test_v1_still_reproducible(built_v1, tmp_path):
     assert (tmp_path / "v1.mid").read_bytes() == v1.read_bytes()
 
 
-def test_trumpet_laid_back_on_average(built):
-    tr = [n for n in built["parts"]["trumpet"] if not n.tag]
+def test_trumpet_laid_back_on_average_in_v1(built_v1):
+    tr = [n for n in built_v1["parts"]["trumpet"] if not n.tag]
     frac = [n.start - round(n.start * 3) / 3 for n in tr]      # 相對最近三連音格
     assert np.mean(frac) > 0.02
 
@@ -347,9 +347,39 @@ def test_v2_outside_only_where_no_trumpet_melody_for_harmony(built_v2):
 
 
 def test_v2_trumpet_melody_untouched(built_v1, built_v2):
-    a = [(n.start, n.pitch) for n in built_v1["parts"]["trumpet"]]
-    b = [(n.start, n.pitch) for n in built_v2["parts"]["trumpet"]]
+    """音高與乾淨位置不變（只改了 lay-back 與力度）。"""
+    a = [(round(n.q_start, 6), n.pitch) for n in built_v1["parts"]["trumpet"]]
+    b = [(round(n.q_start, 6), n.pitch) for n in built_v2["parts"]["trumpet"]]
     assert a == b
+
+
+def test_v2_trumpet_leads_and_piano_follows(built_v1, built_v2):
+    """小號領奏：主旋律中位延後 < 40 ms（v1 約 115 ms）；和小號同一下的鋼琴伴奏落在小號之後 0–40 ms。"""
+    spb = 60 / 58
+    tr = [n for n in built_v2["parts"]["trumpet"] if not n.tag]
+    assert np.median([n.start - n.q_start for n in tr]) * spb < 0.04
+    tr1 = [n for n in built_v1["parts"]["trumpet"] if not n.tag]
+    assert np.median([n.start - n.q_start for n in tr1]) * spb > 0.09
+    by_q = {round(n.q_start, 3): n for n in tr}
+    lags = []
+    for n in built_v2["parts"]["piano"]:
+        if n.q_start is None or n.tag in ("grace",):
+            continue
+        lead = by_q.get(round(n.q_start, 3))
+        if lead is not None:
+            lags.append((n.start - lead.start) * spb)
+    assert len(lags) > 50
+    assert 0.0 <= np.median(lags) <= 0.04, np.median(lags)
+
+
+def test_v2_piano_yields_under_harmon(built_v1, built_v2):
+    sec = {b.index: b.section for b in built_v2["bars"]}
+
+    def mean_vel(res, name):
+        v = [n.vel for n in res["parts"]["piano"]
+             if sec.get(int((n.q_start or n.start) // 3) + 1) == name and n.mark != "ghost" and n.tag != "outside"]
+        return float(np.mean(v))
+    assert mean_vel(built_v2, "theme2") < mean_vel(built_v1, "theme2") - 2
 
 
 def test_v2_solo_slips_resolve_inside(built_v2):
