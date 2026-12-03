@@ -148,11 +148,12 @@ def to_frame(s: float) -> int:
     return int(round(s * FPS))
 
 
-def load_inputs(p: Path = P) -> tuple[dict, dict, list[dict]]:
+def load_inputs(p: Path = P, clips_name: str = "clips.json",
+                notes_name: str = "review_notes.json") -> tuple[dict, dict, list[dict]]:
     sections = json.loads((p / "arrangement" / "sections.json").read_text(encoding="utf-8"))
     lead = json.loads((p / "arrangement" / "leadsheet.json").read_text(encoding="utf-8"))
-    clips = json.loads((p / "visual" / "clips.json").read_text(encoding="utf-8"))["clips"]
-    notes_p = p / "visual" / "review_notes.json"
+    clips = json.loads((p / "visual" / clips_name).read_text(encoding="utf-8"))["clips"]
+    notes_p = p / "visual" / notes_name
     notes = json.loads(notes_p.read_text(encoding="utf-8")) if notes_p.exists() else {}
     for c in clips:
         nt = notes.get(c["id"], {})
@@ -415,6 +416,13 @@ def build_audio(music: np.ndarray, amb: np.ndarray, amb_lufs: float = -40.0, tar
 
 # ───────────────────────── 主流程 ─────────────────────────
 
+def probe_size(path: Path) -> tuple[int, int]:
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+                        "-of", "csv=p=0", str(path)], capture_output=True, text=True, check=True)
+    w, h = r.stdout.strip().split(",")[:2]
+    return int(w), int(h)
+
+
 def probe_frames(path: Path) -> int:
     r = subprocess.run(["ffprobe", "-v", "error", "-count_packets", "-select_streams", "v", "-show_entries",
                         "stream=nb_read_packets", "-of", "csv=p=0", str(path)], capture_output=True, text=True)
@@ -431,8 +439,9 @@ def find_rife(explicit: Path | None) -> Path:
     raise SystemExit("找不到 rife-ncnn-vulkan（用 --rife-dir 指定）")
 
 
-def make_plan(p: Path = P, max_seconds: float | None = None):
-    sections, lead, clips = load_inputs(p)
+def make_plan(p: Path = P, max_seconds: float | None = None, clips_name: str = "clips.json",
+              notes_name: str = "review_notes.json"):
+    sections, lead, clips = load_inputs(p, clips_name, notes_name)
     secs = sections["sections"]
     total_s = sections["total_s"]
     if max_seconds:
@@ -468,7 +477,7 @@ def schedule_dict(plan: dict) -> dict:
 def build(a) -> int:
     t_all = time.time()
     rm.RIFE_DIR = find_rife(a.rife_dir)
-    plan = make_plan(a.project, a.max_seconds)
+    plan = make_plan(a.project, a.max_seconds, a.clips, a.notes)
     shots, total_f, p = plan["shots"], plan["total_f"], plan["p"]
     out = a.out
     out.mkdir(parents=True, exist_ok=True)
@@ -531,21 +540,35 @@ def build(a) -> int:
     # 字卡
     total_s = total_f / FPS
     cards = card_times(total_s)
+    strip_h = probe_size(a.strip)[1] if a.strip else 0
+    wide = bool(a.strip and a.work_res and a.work_res[0] / a.work_res[1] > 2.0)
+    frame_h = 1080 - strip_h if wide else 1080           # 寬銀幕片段：中間檔直接放大成上方寬帶，字卡也照寬帶尺寸畫
     inputs, chains = [], []
     for j, (name, s0, s1, lines) in enumerate(cards):
         png = work / f"card_{name}.png"
-        render_card(lines).save(png)
+        render_card(lines, size=(1920, frame_h)).save(png)
         d = s1 - s0
         inputs += ["-loop", "1", "-framerate", str(FPS), "-t", f"{d:.3f}", "-i", str(png)]
         chains.append(f"[{j + 2}:v]format=rgba,fade=t=in:st=0:d={CARD_FADE}:alpha=1,"
                       f"fade=t=out:st={d - CARD_FADE:.3f}:d={CARD_FADE}:alpha=1,setpts=PTS+{s0:.3f}/TB[c{j}]")
-    fc = [f"[0:v]scale=1920:1080:flags=lanczos,setsar=1,noise=c0s={LOOK['grain']}:c0f=t,"
+    fc = [f"[0:v]scale=1920:{frame_h}:flags=lanczos,setsar=1,noise=c0s={LOOK['grain']}:c0f=t,"
           f"vignette=angle={LOOK['vignette']}[v0]"] + chains
     last = "v0"
     for j in range(len(cards)):
         fc.append(f"[{last}][c{j}]overlay=eof_action=pass:format=auto[v{j + 1}]")
         last = f"v{j + 1}"
-    fc.append(f"[{last}]format=yuv420p[vout]")
+    if a.strip:
+        # 上下分割：上方是 1920×(1080−樂譜高) 的寬帶，下方疊樂譜條。
+        # 16:9 片段 → 從調色＋字卡後的全幅畫面裁一條；寬銀幕片段（--work-res）→ 已經是寬帶尺寸，不裁
+        top_h = 1080 - strip_h
+        y = a.top_y if a.top_y is not None else (1080 - top_h) // 2
+        k = len(cards) + 2
+        inputs += ["-i", str(a.strip)]
+        fc.append(f"[{last}]null[top]" if wide else f"[{last}]crop=1920:{top_h}:0:{y}[top]")
+        fc.append(f"[{k}:v]format=rgb24,setpts=PTS-STARTPTS[bot]")
+        fc.append("[top][bot]vstack=inputs=2:shortest=0,format=yuv420p[vout]")
+    else:
+        fc.append(f"[{last}]format=yuv420p[vout]")
     t0 = time.time()
     final = out / f"{a.name}.mp4"
     rm.ffrun("-i", str(inter), "-i", str(work / "mix.wav"), *inputs, "-filter_complex", ";".join(fc),
@@ -584,9 +607,17 @@ def main(argv=None) -> int:
     ap.add_argument("--reuse-video", action="store_true", help="work/video.mkv 已存在且幀數對就跳過影像渲染")
     ap.add_argument("--crf", type=int, default=21)
     ap.add_argument("--maxrate", default="16M")
+    ap.add_argument("--clips", default="clips.json", help="visual/ 底下的片段清單（演奏畫面版用 clips_perf.json）")
+    ap.add_argument("--notes", default="review_notes.json", help="visual/ 底下的人工判定")
+    ap.add_argument("--strip", type=Path, help="上下分割：下方疊這支樂譜條影片（score_strip.py render 的輸出）")
+    ap.add_argument("--top-y", type=int, help="上下分割時上方寬帶從全幅畫面的哪個 y 開始裁（預設置中）")
+    ap.add_argument("--work-res", type=lambda v: tuple(int(x) for x in v.lower().split("x")),
+                    help="中間檔解析度 WxH（寬銀幕片段用 1280x400；預設 remaster.WORK_RES＝1056x608）")
     a = ap.parse_args(argv)
+    if a.work_res:
+        rm.WORK_RES = a.work_res
     if a.cmd == "plan":
-        plan = make_plan(a.project, a.max_seconds)
+        plan = make_plan(a.project, a.max_seconds, a.clips, a.notes)
         sd = schedule_dict(plan)
         a.out.mkdir(parents=True, exist_ok=True)
         (a.out / f"{a.name}.schedule.json").write_text(json.dumps(sd, ensure_ascii=False, indent=1), encoding="utf-8")

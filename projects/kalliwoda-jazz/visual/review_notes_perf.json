@@ -1,0 +1,21 @@
+{
+ "perf_intro_01": {"verdict": "ok", "note": "Haar 誤報（右側暗處）；觀眾只有背影與剪影，臉不可辨"},
+ "perf_intro_03": {"verdict": "ok", "head": 2.0, "note": "開頭約 1 秒鋼琴手側臉在左緣入鏡 → 起點延到 2.0 s 跳過；琴鍵前小字模糊不可讀；OCR 其餘為弦列雜訊"},
+ "perf_head_ab_01": {"verdict": "ok", "note": "Haar 誤報（手背）"},
+ "perf_head_ab_02": {"verdict": "ok", "note": "OCR 'mo' 為鏡像雜訊；背景人物模糊、無可辨五官"},
+ "perf_head_ab_03": {"verdict": "ok", "note": "背光剪影，臉全黑；Haar 誤報在右下暗處"},
+ "perf_head_ab_04": {"verdict": "ok", "note": "Haar 誤報（手背）；OCR 'goo' 為鏡像雜訊"},
+ "perf_head_a2_03": {"verdict": "ok", "note": "遠景舞台，人物極小；OCR 'CA' 為雜訊"},
+ "perf_piano_solo_03": {"verdict": "ok", "note": "Haar 誤報（琴身木紋）"},
+ "perf_piano_solo_01": {"verdict": "ok", "note": "第 1 版琴蓋有仿品牌字 → prompt 改成名牌板不入鏡後重生（第 2 版），無文字"},
+ "perf_interlude_01": {"verdict": "ok", "head": 0.0, "note": "第 1 版琴蓋有仿品牌字 → 改 prompt 重生；第 2 版約 7.5 s 後琴蓋又浮現仿品牌字。時間軸取 179 幀（7.46 s，含 1 s 溶接）→ 起點提早到 0 s，取用 0–7.46 s，7 s 前無可見文字、最後半秒的淡痕在溶接淡出中；此段不可重用（重用會取片尾）"},
+ "perf_interlude_02": {"verdict": "ok", "note": "Haar 誤報（琴內弦列）；OCR 為雜訊"},
+ "perf_theme2_01": {"verdict": "ok", "note": "第 1 版小號手半張臉入鏡 → 第 2 版只剩畫面上緣切到一點鬍鬚，無五官"},
+ "perf_theme2_03": {"verdict": "ok", "note": "背光剪影；OCR '17' 為雜訊"},
+ "perf_link_01": {"verdict": "ok", "note": "OCR 'Zast/Jast' 為鼓皮反光雜訊，鼓皮上無可讀文字"},
+ "perf_return_01": {"verdict": "ok", "note": "第 1、2 版背景有可辨人臉 → 第 3 版背景人物重度失焦、無可辨五官；OCR 為雜訊"},
+ "perf_return_04": {"verdict": "ok", "note": "第 1 版背景人臉清楚 → 第 2 版乾淨；OCR 'TS' 為雜訊"},
+ "perf_coda_02": {"verdict": "ok", "note": "OCR 'HAATTHTN' 是琴鍵排列被誤讀，畫面無文字"},
+ "perf_coda_05": {"verdict": "ok", "note": "背光剪影，臉全黑；Haar 誤報在喇叭"},
+ "perf_coda_06": {"verdict": "ok", "note": "第 1 版有 EXIT 標誌（文字）→ 第 2 版無標誌，結尾淡入全黑"}
+}

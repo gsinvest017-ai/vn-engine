@@ -1,0 +1,1238 @@
+{
+ "variant": "performance",
+ "resolution": [
+  1280,
+  400
+ ],
+ "ratio_note": "2026-12-03 試生 1280x400（3.2:1，seed 17201，perf_head_ab_01 提示詞）：構圖完整、主體不變形、沒有重複主體，第 0 幀就落在指定構圖；直接採用，剪接端只需等比放大到 1920x600、不必裁切。",
+ "clips": [
+  {
+   "id": "perf_intro_01",
+   "file": "_render/clips_perf/perf_intro_01.mp4",
+   "section": "intro",
+   "section_zh": "前奏（鋼琴獨奏，主題動機）",
+   "lead": "piano",
+   "instruments": [
+    "piano",
+    "bass",
+    "drums"
+   ],
+   "desc": "A dim tiny jazz club stage seen from the dark back of the room: a black grand piano lit by one low amber lamp, an upright double bass and a small drum kit waiting in the shadows beside it, smoke drifting through the light",
+   "desc_zh": "遠景：昏暗小舞台，只有鋼琴一盞燈，bass 與鼓在暗處",
+   "camera": "Very slow push-in toward the stage.",
+   "duration": 11.542,
+   "head": 1.0,
+   "usable_sec": 10.54,
+   "music_start": 0.0,
+   "music_end": 8.276,
+   "music_sec": 8.276,
+   "seed": 17101,
+   "attempts": 1,
+   "gen_time_s": 550.5,
+   "size": [
+    1280,
+    400
+   ],
+   "quality": "ok",
+   "issues": [],
+   "note": "Haar 誤報（右側暗處）；觀眾只有背影與剪影，臉不可辨",
+   "frames": [
+    "perf_intro_01_f0.jpg",
+    "perf_intro_01_f1.jpg",
+    "perf_intro_01_f2.jpg",
+    "perf_intro_01_f3.jpg"
+   ]
+  },
+  {
+   "id": "perf_intro_02",
+   "file": "_render/clips_perf/perf_intro_02.mp4",
+   "section": "intro",
+   "section_zh": "前奏（鋼琴獨奏，主題動機）",
+   "lead": "piano",
+   "instruments": [
+    "piano"
+   ],
+   "desc": "Close-up of two hands on the keys of a grand piano, softly pressing a slow quiet chord, warm amber lamp light on the ivory keys, the rest of the piano dissolving into darkness",
+   "desc_zh": "鋼琴雙手按下輕柔和弦",
+   "camera": "Static, extremely slow drift along the keyboard.",
+   "duration": 11.542,
+   "head": 1.0,
+   "usable_sec": 10.54,
+   "music_start": 8.276,
+   "music_end": 16.552,
+   "music_sec": 8.276,
+   "seed": 17102,
+   "attempts": 1,
+   "gen_time_s": 505.4,
+   "size": [
+    1280,
+    400
+   ],
+   "quality": "ok",
+   "issues": [],
+   "note": "",
+   "frames": [
+    "perf_intro_02_f0.jpg",
+    "perf_intro_02_f1.jpg",
+    "perf_intro_02_f2.jpg",
+    "perf_intro_02_f3.jpg"
+   ]
+  },
+  {
+   "id": "perf_intro_03",
+   "file": "_render/clips_perf/perf_intro_03.mp4",
+   "section": "intro",
+   "section_zh": "前奏（鋼琴獨奏，主題動機）",
+   "lead": "piano",
+   "instruments": [
+    "piano"
+   ],
+   "desc": "Inside an open grand piano: felt hammers rising and gently striking the steel strings, the golden cast-iron frame and brass tuning pins in dim warm light",
+   "desc_zh": "琴槌輕敲琴弦",
+   "camera": "Macro, very slow push along the hammers.",
+   "duration": 11.542,
+   "head": 2.0,
+   "usable_sec": 9.54,
+   "music_start": 16.552,
+   "music_end": 24.828,
+   "music_sec": 8.276,
+   "seed": 17103,
+   "attempts": 1,
+   "gen_time_s": 525.6,
+   "size": [
+    1280,
+    400
+   ],
+   "quality": "ok",
+   "issues": [
+    "OCR: [mirror] 210613511"
+   ],
+   "note": "開頭約 1 秒鋼琴手側臉在左緣入鏡 → 起點延到 2.0 s 跳過；琴鍵前小字模糊不可讀；OCR 其餘為弦列雜訊",
+   "frames": [
+    "perf_intro_03_f0.jpg",
+    "perf_intro_03_f1.jpg",
+    "perf_intro_03_f2.jpg",
+    "perf_intro_03_f3.jpg"
+   ]
+  },
+  {
+   "id": "perf_head_ab_01",
+   "file": "_render/clips_perf/perf_head_ab_01.mp4",
+   "section": "head_ab",
+   "section_zh": "小號主題 a＋b",
+   "lead": "trumpet",
+   "instruments": [
+    "trumpet"
+   ],
+   "desc": "Side close-up of a trumpet held horizontally: the right-hand fingers slowly pressing the three piston valves, polished brass catching warm amber stage light, deep black background",
+   "desc_zh": "小號手指按活塞鍵（側面特寫）",
+   "camera": "Static, slow focus breathing.",
+   "duration": 12.958,
+   "head": 1.0,
+   "usable_sec": 11.96,
+   "music_start": 24.828,
+   "music_end": 34.759,
+   "music_sec": 9.931,
+   "seed": 17201,
+   "attempts": 1,
+   "gen_time_s": 631.0,
+   "size": [
+    1280,
+    400
+   ],
+   "quality": "ok",
+   "issues": [],
+   "note": "Haar 誤報（手背）",
+   "frames": [
+    "perf_head_ab_01_f0.jpg",
+    "perf_head_ab_01_f1.jpg",
+    "perf_head_ab_01_f2.jpg",
+    "perf_head_ab_01_f3.jpg"
+   ]
+  },
+  {
+   "id": "perf_head_ab_02",
+   "file": "_render/clips_perf/perf_head_ab_02.mp4",
+   "section": "head_ab",
+   "section_zh": "小號主題 a＋b",
+   "lead": "trumpet",
+   "instruments": [
+    "trumpet"
+   ],
+   "desc": "The flared bell of a trumpet in profile, pointing slightly to the right while being played, backlit by a hazy amber spotlight, smoke glowing around the rim",
+   "desc_zh": "小號喇叭口側影，逆光煙霧",
+   "camera": "Very slow lateral drift.",
+   "duration": 11.542,
+   "head": 1.0,
+   "usable_sec": 10.54,
+   "music_start": 34.759,
+   "music_end": 44.69,
+   "music_sec": 9.931,
+   "seed": 17202,
+   "attempts": 1,
+   "gen_time_s": 505.5,
+   "size": [
+    1280,
+    400
+   ],
+   "quality": "ok",
+   "issues": [
+    "OCR: [mirror] mo"
+   ],
+   "note": "OCR 'mo' 為鏡像雜訊；背景人物模糊、無可辨五官",
+   "frames": [
+    "perf_head_ab_02_f0.jpg",
+    "perf_head_ab_02_f1.jpg",
+    "perf_head_ab_02_f2.jpg",
+    "perf_head_ab_02_f3.jpg"
+   ]
+  },
+  {
+   "id": "perf_head_ab_03",
+   "file": "_render/clips_perf/perf_head_ab_03.mp4",
+   "section": "head_ab",
+   "section_zh": "小號主題 a＋b",
+   "lead": "trumpet",
+   "instruments": [
+    "trumpet"
+   ],
+   "desc": "A trumpeter seen from behind on a small stage, playing the trumpet toward a single warm spotlight, his back and shoulders a black silhouette with a thin rim of light, smoke in the beam",
+   "desc_zh": "小號手背光剪影（背面）",
+   "camera": "Static long lens, soft focus breathing.",
+   "duration": 11.542,
+   "head": 1.0,
+   "usable_sec": 10.54,
+   "music_start": 44.69,
+   "music_end": 54.621,
+   "music_sec": 9.931,
+   "seed": 17203,
+   "attempts": 1,
+   "gen_time_s": 500.3,
+   "size": [
+    1280,
+    400
+   ],
+   "quality": "ok",
+   "issues": [],
+   "note": "背光剪影，臉全黑；Haar 誤報在右下暗處",
+   "frames": [
+    "perf_head_ab_03_f0.jpg",
+    "perf_head_ab_03_f1.jpg",
+    "perf_head_ab_03_f2.jpg",
+    "perf_head_ab_03_f3.jpg"
+   ]
+  },
+  {
+   "id": "perf_head_ab_04",
+   "file": "_render/clips_perf/perf_head_ab_04.mp4",
+   "section": "head_ab",
+   "section_zh": "小號主題 a＋b",
+   "lead": "trumpet",
+   "instruments": [
+    "bass"
+   ],
+   "desc": "Close-up of fingers plucking the thick strings of an upright double bass with slow relaxed strokes, the strings vibrating, the warm wooden body glowing amber",
+   "desc_zh": "低音提琴撥弦的手",
+   "camera": "Slow tilt along the strings.",
+   "duration": 11.542,
+   "head": 1.0,
+   "usable_sec": 10.54,
+   "music_start": 54.621,
+   "music_end": 64.552,
+   "music_sec": 9.931,
+   "seed": 17204,
+   "attempts": 1,
+   "gen_time_s": 550.3,
+   "size": [
+    1280,
+    400
+   ],
+   "quality": "ok",
+   "issues": [
+    "OCR: [mirror] goo"
+   ],
+   "note": "Haar 誤報（手背）；OCR 'goo' 為鏡像雜訊",
+   "frames": [
+    "perf_head_ab_04_f0.jpg",
+    "perf_head_ab_04_f1.jpg",
+    "perf_head_ab_04_f2.jpg",
+    "perf_head_ab_04_f3.jpg"
+   ]
+  },
+  {
+   "id": "perf_head_ab_05",
+   "file": "_render/clips_perf/perf_head_ab_05.mp4",
+   "section": "head_ab",
+   "section_zh": "小號主題 a＋b",
+   "lead": "trumpet",
+   "instruments": [
+    "drums"
+   ],
+   "desc": "Wire jazz brushes sweeping slow circles on the white coated head of a snare drum, the second brush tapping lightly, the hi-hat soft in the background",
+   "desc_zh": "刷子在小鼓上畫圈",
+   "camera": "Static low angle.",
+   "duration": 11.542,
+   "head": 1.0,
+   "usable_sec": 10.54,
+   "music_start": 64.552,
+   "music_end": 74.483,
+   "music_sec": 9.931,
+   "seed": 17205,
+   "attempts": 1,
+   "gen_time_s": 490.3,
+   "size": [
+    1280,
+    400
+   ],
+   "quality": "ok",
+   "issues": [],
+   "note": "",
+   "frames": [
+    "perf_head_ab_05_f0.jpg",
+    "perf_head_ab_05_f1.jpg",
+    "perf_head_ab_05_f2.jpg",
+    "perf_head_ab_05_f3.jpg"
+   ]
+  },
+  {
+   "id": "perf_head_a2_01",
+   "file": "_render/clips_perf/perf_head_a2_01.mp4",
+   "section": "head_a2",
+   "section_zh": "主題後半 a′（刪 R22–R28）",
+   "lead": "trumpet",
+   "instruments": [
+    "trumpet"
+   ],
+   "desc": "Low-angle macro of trumpet valves and fingers pressing them slowly, valve caps and slides glinting, warm amber light from the side, deep shadows",
+   "desc_zh": "小號活塞鍵與手指（低角度微距）",
+   "camera": "Static, slow rack focus.",
+   "duration": 11.542,
+   "head": 1.0,
+   "usable_sec": 10.54,
+   "music_start": 74.483,
+   "music_end": 83.017,
+   "music_sec": 8.534,
+   "seed": 17301,
+   "attempts": 1,
+   "gen_time_s": 490.3,
+   "size": [
+    1280,
+    400
+   ],
+   "quality": "ok",
+   "issues": [],
+   "note": "",
+   "frames": [
+    "perf_head_a2_01_f0.jpg",
+    "perf_head_a2_01_f1.jpg",
+    "perf_head_a2_01_f2.jpg",
+    "perf_head_a2_01_f3.jpg"
+   ]
+  },
+  {
+   "id": "perf_head_a2_02",
+   "file": "_render/clips_perf/perf_head_a2_02.mp4",
+   "section": "head_a2",
+   "section_zh": "主題後半 a′（刪 R22–R28）",
+   "lead": "trumpet",
+   "instruments": [
+    "piano"
+   ],
+   "desc": "Close-up of the left hand comping soft chords on the lower keys of a grand piano, the right hand resting lightly, warm lamp light",
+   "desc_zh": "鋼琴伴奏的左手和弦",
+   "camera": "Slow glide along the keyboard.",
+   "duration": 11.542,
+   "head": 1.0,
+   "usable_sec": 10.54,
+   "music_start": 83.017,
+   "music_end": 91.552,
+   "music_sec": 8.534,
+   "seed": 17302,
+   "attempts": 1,
+   "gen_time_s": 490.3,
+   "size": [
+    1280,
+    400
+   ],
+   "quality": "ok",
+   "issues": [],
+   "note": "",
+   "frames": [
+    "perf_head_a2_02_f0.jpg",
+    "perf_head_a2_02_f1.jpg",
+    "perf_head_a2_02_f2.jpg",
+    "perf_head_a2_02_f3.jpg"
+   ]
+  },
+  {
+   "id": "perf_head_a2_03",
+   "file": "_render/clips_perf/perf_head_a2_03.mp4",
+   "section": "head_a2",
+   "section_zh": "主題後半 a′（刪 R22–R28）",
+   "lead": "trumpet",
+   "instruments": [
+    "trumpet",
+    "piano",
+    "bass",
+    "drums"
+   ],
+   "desc": "Wide view from the dark back of a small jazz club: on the low stage a trumpeter, a pianist at a black grand piano and an upright bass player perform together, all three backlit dark silhouettes in amber haze, the drummer barely visible behind them",
+   "desc_zh": "三人同框遠景剪影",
+   "camera": "Very slow push-in.",
+   "duration": 11.542,
+   "head": 1.0,
+   "usable_sec": 10.54,
+   "music_start": 91.552,
+   "music_end": 100.087,
+   "music_sec": 8.534,
+   "seed": 17303,
+   "attempts": 1,
+   "gen_time_s": 495.3,
+   "size": [
+    1280,
+    400
+   ],
+   "quality": "ok",
+   "issues": [
+    "OCR: [mirror] CA"
+   ],
+   "note": "遠景舞台，人物極小；OCR 'CA' 為雜訊",
+   "frames": [
+    "perf_head_a2_03_f0.jpg",
+    "perf_head_a2_03_f1.jpg",
+    "perf_head_a2_03_f2.jpg",
+    "perf_head_a2_03_f3.jpg"
+   ]
+  },
+  {
+   "id": "perf_head_a2_04",
+   "file": "_render/clips_perf/perf_head_a2_04.mp4",
+   "section": "head_a2",
+   "section_zh": "主題後半 a′（刪 R22–R28）",
+   "lead": "trumpet",
+   "instruments": [
+    "trumpet"
+   ],
+   "desc": "Close-up of the trumpet bell while it is played, its polished brass reflecting the amber stage lamp with a soft lens flare, smoke curling past",
+   "desc_zh": "小號喇叭口特寫，燈光耀斑",
+   "camera": "Very slow orbit around the bell.",
+   "duration": 11.542,
+   "head": 1.0,
+   "usable_sec": 10.54,
+   "music_start": 100.087,
+   "music_end": 108.621,
+   "music_sec": 8.534,
+   "seed": 17304,
+   "attempts": 1,
+   "gen_time_s": 490.7,
+   "size": [
+    1280,
+    400
+   ],
+   "quality": "ok",
+   "issues": [],
+   "note": "",
+   "frames": [
+    "perf_head_a2_04_f0.jpg",
+    "perf_head_a2_04_f1.jpg",
+    "perf_head_a2_04_f2.jpg",
+    "perf_head_a2_04_f3.jpg"
+   ]
+  },
+  {
+   "id": "perf_piano_solo_01",
+   "file": "_render/clips_perf/perf_piano_solo_01.mp4",
+   "section": "piano_solo",
+   "section_zh": "鋼琴獨奏（主題和聲）",
+   "lead": "piano",
+   "instruments": [
+    "piano"
+   ],
+   "desc": "Top-down view of two hands playing a flowing melody on the front edge of the keys of a grand piano, the right hand moving smoothly up the keyboard, warm lamp light. The frame is cropped tight on the front half of the keys and the hands; the fallboard and nameboard behind the keys are never in frame",
+   "desc_zh": "鋼琴獨奏雙手（俯拍）",
+   "camera": "Slow glide following the right hand.",
+   "duration": 11.542,
+   "head": 1.0,
+   "usable_sec": 10.54,
+   "music_start": 108.621,
+   "music_end": 118.552,
+   "music_sec": 9.931,
+   "seed": 18401,
+   "attempts": 2,
+   "gen_time_s": 490.4,
+   "size": [
+    1280,
+    400
+   ],
+   "quality": "ok",
+   "issues": [],
+   "note": "第 1 版琴蓋有仿品牌字 → prompt 改成名牌板不入鏡後重生（第 2 版），無文字",
+   "frames": [
+    "perf_piano_solo_01_f0.jpg",
+    "perf_piano_solo_01_f1.jpg",
+    "perf_piano_solo_01_f2.jpg",
+    "perf_piano_solo_01_f3.jpg"
+   ]
+  },
+  {
+   "id": "perf_piano_solo_02",
+   "file": "_render/clips_perf/perf_piano_solo_02.mp4",
+   "section": "piano_solo",
+   "section_zh": "鋼琴獨奏（主題和聲）",
+   "lead": "piano",
+   "instruments": [
+    "piano"
+   ],
+   "desc": "Inside an open grand piano: a row of felt hammers rising and striking the strings in a rippling pattern, warm light on the golden frame",
+   "desc_zh": "琴槌連續起落",
+   "camera": "Macro, slow push along the hammers.",
+   "duration": 11.542,
+   "head": 1.0,
+   "usable_sec": 10.54,
+   "music_start": 118.552,
+   "music_end": 128.483,
+   "music_sec": 9.931,
+   "seed": 17402,
+   "attempts": 1,
+   "gen_time_s": 485.3,
+   "size": [
+    1280,
+    400
+   ],
+   "quality": "ok",
+   "issues": [],
+   "note": "",
+   "frames": [
+    "perf_piano_solo_02_f0.jpg",
+    "perf_piano_solo_02_f1.jpg",
+    "perf_piano_solo_02_f2.jpg",
+    "perf_piano_solo_02_f3.jpg"
+   ]
+  },
+  {
+   "id": "perf_piano_solo_03",
+   "file": "_render/clips_perf/perf_piano_solo_03.mp4",
+   "section": "piano_solo",
+   "section_zh": "鋼琴獨奏（主題和聲）",
+   "lead": "piano",
+   "instruments": [
+    "bass"
+   ],
+   "desc": "Close-up of fingers walking along the strings of an upright double bass, plucking a steady walking line, the left hand moving on the dark fingerboard",
+   "desc_zh": "bass walking 的雙手",
+   "camera": "Static, soft focus.",
+   "duration": 11.542,
+   "head": 1.0,
+   "usable_sec": 10.54,
+   "music_start": 128.483,
+   "music_end": 138.414,
+   "music_sec": 9.931,
+   "seed": 17403,
+   "attempts": 1,
+   "gen_time_s": 485.3,
+   "size": [
+    1280,
+    400
+   ],
+   "quality": "ok",
+   "issues": [],
+   "note": "Haar 誤報（琴身木紋）",
+   "frames": [
+    "perf_piano_solo_03_f0.jpg",
+    "perf_piano_solo_03_f1.jpg",
+    "perf_piano_solo_03_f2.jpg",
+    "perf_piano_solo_03_f3.jpg"
+   ]
+  },
+  {
+   "id": "perf_piano_solo_04",
+   "file": "_render/clips_perf/perf_piano_solo_04.mp4",
+   "section": "piano_solo",
+   "section_zh": "鋼琴獨奏（主題和聲）",
+   "lead": "piano",
+   "instruments": [
+    "drums"
+   ],
+   "desc": "A wire jazz brush tapping and sliding on a large ride cymbal, the bronze cymbal shimmering in amber light, the snare drum soft in the background",
+   "desc_zh": "刷子打 ride cymbal",
+   "camera": "Static macro, slow focus pull.",
+   "duration": 11.542,
+   "head": 1.0,
+   "usable_sec": 10.54,
+   "music_start": 138.414,
+   "music_end": 148.345,
+   "music_sec": 9.931,
+   "seed": 17404,
+   "attempts": 1,
+   "gen_time_s": 485.3,
+   "size": [
+    1280,
+    400
+   ],
+   "quality": "ok",
+   "issues": [],
+   "note": "",
+   "frames": [
+    "perf_piano_solo_04_f0.jpg",
+    "perf_piano_solo_04_f1.jpg",
+    "perf_piano_solo_04_f2.jpg",
+    "perf_piano_solo_04_f3.jpg"
+   ]
+  },
+  {
+   "id": "perf_piano_solo_05",
+   "file": "_render/clips_perf/perf_piano_solo_05.mp4",
+   "section": "piano_solo",
+   "section_zh": "鋼琴獨奏（主題和聲）",
+   "lead": "piano",
+   "instruments": [
+    "piano"
+   ],
+   "desc": "Low angle along the keyboard of a grand piano from its end, fingers in soft focus pressing keys in a slow run, the lamp glowing behind, smoke in the air",
+   "desc_zh": "沿琴鍵低角度，手指跑句",
+   "camera": "Static, slow rack focus from keys to hands.",
+   "duration": 11.542,
+   "head": 1.0,
+   "usable_sec": 10.54,
+   "music_start": 148.345,
+   "music_end": 158.276,
+   "music_sec": 9.931,
+   "seed": 17405,
+   "attempts": 1,
+   "gen_time_s": 485.3,
+   "size": [
+    1280,
+    400
+   ],
+   "quality": "ok",
+   "issues": [],
+   "note": "",
+   "frames": [
+    "perf_piano_solo_05_f0.jpg",
+    "perf_piano_solo_05_f1.jpg",
+    "perf_piano_solo_05_f2.jpg",
+    "perf_piano_solo_05_f3.jpg"
+   ]
+  },
+  {
+   "id": "perf_interlude_01",
+   "file": "_render/clips_perf/perf_interlude_01.mp4",
+   "section": "interlude",
+   "section_zh": "間奏（轉 c 小調）",
+   "lead": "piano",
+   "instruments": [
+    "piano"
+   ],
+   "desc": "Close-up of a right hand playing a slow single-note melody on the keys of a grand piano in cold blue-grey light, deep shadows swallowing the rest of the keyboard. Low side angle at key level: only the keys and the hand are lit, the fallboard and nameboard behind the keys are never in frame",
+   "desc_zh": "冷色光下鋼琴右手單音旋律",
+   "camera": "Very slow drift.",
+   "duration": 11.542,
+   "head": 0.0,
+   "usable_sec": 11.54,
+   "music_start": 158.276,
+   "music_end": 164.483,
+   "music_sec": 6.207,
+   "seed": 18501,
+   "attempts": 2,
+   "gen_time_s": 485.7,
+   "size": [
+    1280,
+    400
+   ],
+   "quality": "ok",
+   "issues": [
+    "OCR: VIAFL, SVS, [2x] SYSXIATI, [mirror] 111417212"
+   ],
+   "note": "第 1 版琴蓋有仿品牌字 → 改 prompt 重生；第 2 版約 7.5 s 後琴蓋又浮現仿品牌字。時間軸取 179 幀（7.46 s，含 1 s 溶接）→ 起點提早到 0 s，取用 0–7.46 s，7 s 前無可見文字、最後半秒的淡痕在溶接淡出中；此段不可重用（重用會取片尾）",
+   "frames": [
+    "perf_interlude_01_f0.jpg",
+    "perf_interlude_01_f1.jpg",
+    "perf_interlude_01_f2.jpg",
+    "perf_interlude_01_f3.jpg"
+   ]
+  },
+  {
+   "id": "perf_interlude_02",
+   "file": "_render/clips_perf/perf_interlude_02.mp4",
+   "section": "interlude",
+   "section_zh": "間奏（轉 c 小調）",
+   "lead": "piano",
+   "instruments": [
+    "piano"
+   ],
+   "desc": "The raised lid and strings of a black grand piano in darkness, a thin cold blue light sliding across the strings as hammers strike softly",
+   "desc_zh": "陰影中的琴弦與琴槌，冷光滑過",
+   "camera": "Slow lateral dolly.",
+   "duration": 11.542,
+   "head": 1.0,
+   "usable_sec": 10.54,
+   "music_start": 164.483,
+   "music_end": 170.69,
+   "music_sec": 6.207,
+   "seed": 17502,
+   "attempts": 1,
+   "gen_time_s": 485.3,
+   "size": [
+    1280,
+    400
+   ],
+   "quality": "ok",
+   "issues": [
+    "OCR: [mirror] me, [2x] 41, [mirror] KR"
+   ],
+   "note": "Haar 誤報（琴內弦列）；OCR 為雜訊",
+   "frames": [
+    "perf_interlude_02_f0.jpg",
+    "perf_interlude_02_f1.jpg",
+    "perf_interlude_02_f2.jpg",
+    "perf_interlude_02_f3.jpg"
+   ]
+  },
+  {
+   "id": "perf_theme2_01",
+   "file": "_render/clips_perf/perf_theme2_01.mp4",
+   "section": "theme2",
+   "section_zh": "小號第二主題（harmon 弱音器）",
+   "lead": "trumpet",
+   "instruments": [
+    "trumpet",
+    "harmon"
+   ],
+   "desc": "Close-up of a trumpet bell fitted with a metal harmon mute, the polished mute catching a single cold blue-grey light, the trumpet played softly, darkness all around",
+   "desc_zh": "小號裝 harmon 弱音器特寫，冷光",
+   "camera": "Very slow push-in.",
+   "duration": 11.542,
+   "head": 1.0,
+   "usable_sec": 10.54,
+   "music_start": 170.69,
+   "music_end": 180.0,
+   "music_sec": 9.31,
+   "seed": 18601,
+   "attempts": 2,
+   "gen_time_s": 495.4,
+   "size": [
+    1280,
+    400
+   ],
+   "quality": "ok",
+   "issues": [],
+   "note": "第 1 版小號手半張臉入鏡 → 第 2 版只剩畫面上緣切到一點鬍鬚，無五官",
+   "frames": [
+    "perf_theme2_01_f0.jpg",
+    "perf_theme2_01_f1.jpg",
+    "perf_theme2_01_f2.jpg",
+    "perf_theme2_01_f3.jpg"
+   ]
+  },
+  {
+   "id": "perf_theme2_02",
+   "file": "_render/clips_perf/perf_theme2_02.mp4",
+   "section": "theme2",
+   "section_zh": "小號第二主題（harmon 弱音器）",
+   "lead": "trumpet",
+   "instruments": [
+    "trumpet",
+    "harmon"
+   ],
+   "desc": "Side close-up of fingers slowly pressing the valves of a trumpet that has a harmon mute in its bell, cold blue light from one side, deep shadows",
+   "desc_zh": "裝弱音器的小號，手指按鍵",
+   "camera": "Static, slow focus pull.",
+   "duration": 11.542,
+   "head": 1.0,
+   "usable_sec": 10.54,
+   "music_start": 180.0,
+   "music_end": 189.31,
+   "music_sec": 9.31,
+   "seed": 17602,
+   "attempts": 1,
+   "gen_time_s": 485.4,
+   "size": [
+    1280,
+    400
+   ],
+   "quality": "ok",
+   "issues": [],
+   "note": "",
+   "frames": [
+    "perf_theme2_02_f0.jpg",
+    "perf_theme2_02_f1.jpg",
+    "perf_theme2_02_f2.jpg",
+    "perf_theme2_02_f3.jpg"
+   ]
+  },
+  {
+   "id": "perf_theme2_03",
+   "file": "_render/clips_perf/perf_theme2_03.mp4",
+   "section": "theme2",
+   "section_zh": "小號第二主題（harmon 弱音器）",
+   "lead": "trumpet",
+   "instruments": [
+    "trumpet",
+    "harmon"
+   ],
+   "desc": "A lone trumpeter seen from behind on an empty dark stage, playing a muted trumpet into one narrow cold blue spotlight, a black silhouette with a faint rim of light",
+   "desc_zh": "空台上的小號手背影，藍色單一光束",
+   "camera": "Static long lens.",
+   "duration": 11.542,
+   "head": 1.0,
+   "usable_sec": 10.54,
+   "music_start": 189.31,
+   "music_end": 198.621,
+   "music_sec": 9.31,
+   "seed": 17603,
+   "attempts": 1,
+   "gen_time_s": 485.4,
+   "size": [
+    1280,
+    400
+   ],
+   "quality": "ok",
+   "issues": [
+    "OCR: [2x] 17"
+   ],
+   "note": "背光剪影；OCR '17' 為雜訊",
+   "frames": [
+    "perf_theme2_03_f0.jpg",
+    "perf_theme2_03_f1.jpg",
+    "perf_theme2_03_f2.jpg",
+    "perf_theme2_03_f3.jpg"
+   ]
+  },
+  {
+   "id": "perf_theme2_04",
+   "file": "_render/clips_perf/perf_theme2_04.mp4",
+   "section": "theme2",
+   "section_zh": "小號第二主題（harmon 弱音器）",
+   "lead": "trumpet",
+   "instruments": [
+    "drums"
+   ],
+   "desc": "Wire jazz brushes moving in very slow circles on a snare drum in cold blue darkness, barely lit",
+   "desc_zh": "藍色暗處刷子慢慢畫圈",
+   "camera": "Static low angle.",
+   "duration": 11.542,
+   "head": 1.0,
+   "usable_sec": 10.54,
+   "music_start": 198.621,
+   "music_end": 207.931,
+   "music_sec": 9.31,
+   "seed": 17604,
+   "attempts": 1,
+   "gen_time_s": 485.3,
+   "size": [
+    1280,
+    400
+   ],
+   "quality": "ok",
+   "issues": [],
+   "note": "",
+   "frames": [
+    "perf_theme2_04_f0.jpg",
+    "perf_theme2_04_f1.jpg",
+    "perf_theme2_04_f2.jpg",
+    "perf_theme2_04_f3.jpg"
+   ]
+  },
+  {
+   "id": "perf_link_01",
+   "file": "_render/clips_perf/perf_link_01.mp4",
+   "section": "link",
+   "section_zh": "回主題的過門",
+   "lead": "piano",
+   "instruments": [
+    "drums"
+   ],
+   "desc": "A wire jazz brush tapping the closed hi-hat cymbals softly, the bronze edges catching the first returning warm light",
+   "desc_zh": "刷子輕點 hi-hat，暖光回來",
+   "camera": "Static macro, slow drift.",
+   "duration": 11.542,
+   "head": 1.0,
+   "usable_sec": 10.54,
+   "music_start": 207.931,
+   "music_end": 217.241,
+   "music_sec": 9.31,
+   "seed": 17701,
+   "attempts": 1,
+   "gen_time_s": 485.4,
+   "size": [
+    1280,
+    400
+   ],
+   "quality": "ok",
+   "issues": [
+    "OCR: [2x] Zast, [2x] Jast"
+   ],
+   "note": "OCR 'Zast/Jast' 為鼓皮反光雜訊，鼓皮上無可讀文字",
+   "frames": [
+    "perf_link_01_f0.jpg",
+    "perf_link_01_f1.jpg",
+    "perf_link_01_f2.jpg",
+    "perf_link_01_f3.jpg"
+   ]
+  },
+  {
+   "id": "perf_return_01",
+   "file": "_render/clips_perf/perf_return_01.mp4",
+   "section": "return",
+   "section_zh": "回到主題",
+   "lead": "trumpet",
+   "instruments": [
+    "trumpet"
+   ],
+   "desc": "Side close-up of a trumpet being played, fingers pressing the valves, warm golden stage light returning on the brass, haze glowing",
+   "desc_zh": "暖光下小號手指按鍵",
+   "camera": "Slow lateral drift.",
+   "duration": 11.542,
+   "head": 1.0,
+   "usable_sec": 10.54,
+   "music_start": 217.241,
+   "music_end": 227.327,
+   "music_sec": 10.086,
+   "seed": 19801,
+   "attempts": 3,
+   "gen_time_s": 490.5,
+   "size": [
+    1280,
+    400
+   ],
+   "quality": "ok",
+   "issues": [
+    "OCR: [2x] DR, [mirror] FM"
+   ],
+   "note": "第 1、2 版背景有可辨人臉 → 第 3 版背景人物重度失焦、無可辨五官；OCR 為雜訊",
+   "frames": [
+    "perf_return_01_f0.jpg",
+    "perf_return_01_f1.jpg",
+    "perf_return_01_f2.jpg",
+    "perf_return_01_f3.jpg"
+   ]
+  },
+  {
+   "id": "perf_return_02",
+   "file": "_render/clips_perf/perf_return_02.mp4",
+   "section": "return",
+   "section_zh": "回到主題",
+   "lead": "trumpet",
+   "instruments": [
+    "trumpet",
+    "piano",
+    "bass",
+    "drums"
+   ],
+   "desc": "Wide view from the back of a small jazz club: trumpeter, pianist at a grand piano and upright bass player performing together as backlit silhouettes in warm golden haze",
+   "desc_zh": "暖色三人同框遠景剪影",
+   "camera": "Very slow pull-back.",
+   "duration": 11.542,
+   "head": 1.0,
+   "usable_sec": 10.54,
+   "music_start": 227.327,
+   "music_end": 237.413,
+   "music_sec": 10.086,
+   "seed": 17802,
+   "attempts": 1,
+   "gen_time_s": 490.3,
+   "size": [
+    1280,
+    400
+   ],
+   "quality": "ok",
+   "issues": [],
+   "note": "",
+   "frames": [
+    "perf_return_02_f0.jpg",
+    "perf_return_02_f1.jpg",
+    "perf_return_02_f2.jpg",
+    "perf_return_02_f3.jpg"
+   ]
+  },
+  {
+   "id": "perf_return_03",
+   "file": "_render/clips_perf/perf_return_03.mp4",
+   "section": "return",
+   "section_zh": "回到主題",
+   "lead": "trumpet",
+   "instruments": [
+    "bass"
+   ],
+   "desc": "Close-up of a hand plucking the strings of an upright double bass in a relaxed two-beat feel, warm amber light on the wood",
+   "desc_zh": "bass two-feel 撥弦",
+   "camera": "Static, soft focus.",
+   "duration": 11.542,
+   "head": 1.0,
+   "usable_sec": 10.54,
+   "music_start": 237.413,
+   "music_end": 247.5,
+   "music_sec": 10.086,
+   "seed": 17803,
+   "attempts": 1,
+   "gen_time_s": 485.6,
+   "size": [
+    1280,
+    400
+   ],
+   "quality": "ok",
+   "issues": [],
+   "note": "",
+   "frames": [
+    "perf_return_03_f0.jpg",
+    "perf_return_03_f1.jpg",
+    "perf_return_03_f2.jpg",
+    "perf_return_03_f3.jpg"
+   ]
+  },
+  {
+   "id": "perf_return_04",
+   "file": "_render/clips_perf/perf_return_04.mp4",
+   "section": "return",
+   "section_zh": "回到主題",
+   "lead": "trumpet",
+   "instruments": [
+    "trumpet"
+   ],
+   "desc": "The trumpet bell in profile while being played, backlit by warm golden light, smoke glowing around the rim",
+   "desc_zh": "小號喇叭口側影，暖色逆光",
+   "camera": "Very slow push-in.",
+   "duration": 11.542,
+   "head": 1.0,
+   "usable_sec": 10.54,
+   "music_start": 247.5,
+   "music_end": 257.586,
+   "music_sec": 10.086,
+   "seed": 18804,
+   "attempts": 2,
+   "gen_time_s": 490.4,
+   "size": [
+    1280,
+    400
+   ],
+   "quality": "ok",
+   "issues": [
+    "OCR: [2x] TS"
+   ],
+   "note": "第 1 版背景人臉清楚 → 第 2 版乾淨；OCR 'TS' 為雜訊",
+   "frames": [
+    "perf_return_04_f0.jpg",
+    "perf_return_04_f1.jpg",
+    "perf_return_04_f2.jpg",
+    "perf_return_04_f3.jpg"
+   ]
+  },
+  {
+   "id": "perf_coda_01",
+   "file": "_render/clips_perf/perf_coda_01.mp4",
+   "section": "coda",
+   "section_zh": "尾聲（漸慢、下屬變格、延長和弦）",
+   "lead": "trumpet",
+   "instruments": [
+    "trumpet"
+   ],
+   "desc": "Close-up of trumpet valves pressed very slowly, the fingers lingering, dim warm light fading",
+   "desc_zh": "小號手指緩慢按鍵（漸慢）",
+   "camera": "Static, slow focus breathing.",
+   "duration": 11.542,
+   "head": 1.0,
+   "usable_sec": 10.54,
+   "music_start": 257.586,
+   "music_end": 266.76,
+   "music_sec": 9.174,
+   "seed": 17901,
+   "attempts": 1,
+   "gen_time_s": 485.3,
+   "size": [
+    1280,
+    400
+   ],
+   "quality": "ok",
+   "issues": [],
+   "note": "",
+   "frames": [
+    "perf_coda_01_f0.jpg",
+    "perf_coda_01_f1.jpg",
+    "perf_coda_01_f2.jpg",
+    "perf_coda_01_f3.jpg"
+   ]
+  },
+  {
+   "id": "perf_coda_02",
+   "file": "_render/clips_perf/perf_coda_02.mp4",
+   "section": "coda",
+   "section_zh": "尾聲（漸慢、下屬變格、延長和弦）",
+   "lead": "trumpet",
+   "instruments": [
+    "piano"
+   ],
+   "desc": "Close-up of two hands holding down a soft final chord on the keys of a grand piano, the sustain ringing, dim amber light",
+   "desc_zh": "鋼琴雙手按住和弦",
+   "camera": "Very slow drift.",
+   "duration": 11.542,
+   "head": 1.0,
+   "usable_sec": 10.54,
+   "music_start": 266.76,
+   "music_end": 275.935,
+   "music_sec": 9.174,
+   "seed": 17902,
+   "attempts": 1,
+   "gen_time_s": 485.3,
+   "size": [
+    1280,
+    400
+   ],
+   "quality": "ok",
+   "issues": [
+    "OCR: [2x] HAATTHTN Y"
+   ],
+   "note": "OCR 'HAATTHTN' 是琴鍵排列被誤讀，畫面無文字",
+   "frames": [
+    "perf_coda_02_f0.jpg",
+    "perf_coda_02_f1.jpg",
+    "perf_coda_02_f2.jpg",
+    "perf_coda_02_f3.jpg"
+   ]
+  },
+  {
+   "id": "perf_coda_03",
+   "file": "_render/clips_perf/perf_coda_03.mp4",
+   "section": "coda",
+   "section_zh": "尾聲（漸慢、下屬變格、延長和弦）",
+   "lead": "trumpet",
+   "instruments": [
+    "bass"
+   ],
+   "desc": "Close-up of a hand on the strings of an upright double bass letting a low note ring, the strings still vibrating, dim light",
+   "desc_zh": "bass 讓低音延長",
+   "camera": "Static macro.",
+   "duration": 11.542,
+   "head": 1.0,
+   "usable_sec": 10.54,
+   "music_start": 275.935,
+   "music_end": 285.11,
+   "music_sec": 9.174,
+   "seed": 17903,
+   "attempts": 1,
+   "gen_time_s": 485.2,
+   "size": [
+    1280,
+    400
+   ],
+   "quality": "ok",
+   "issues": [],
+   "note": "",
+   "frames": [
+    "perf_coda_03_f0.jpg",
+    "perf_coda_03_f1.jpg",
+    "perf_coda_03_f2.jpg",
+    "perf_coda_03_f3.jpg"
+   ]
+  },
+  {
+   "id": "perf_coda_04",
+   "file": "_render/clips_perf/perf_coda_04.mp4",
+   "section": "coda",
+   "section_zh": "尾聲（漸慢、下屬變格、延長和弦）",
+   "lead": "trumpet",
+   "instruments": [
+    "drums"
+   ],
+   "desc": "Wire jazz brushes making one last slow sweep across a snare drum, then coming to rest on the drum head, dim light",
+   "desc_zh": "刷子最後一次掃過後停下",
+   "camera": "Static low angle.",
+   "duration": 11.542,
+   "head": 1.0,
+   "usable_sec": 10.54,
+   "music_start": 285.11,
+   "music_end": 294.284,
+   "music_sec": 9.174,
+   "seed": 17904,
+   "attempts": 1,
+   "gen_time_s": 485.3,
+   "size": [
+    1280,
+    400
+   ],
+   "quality": "ok",
+   "issues": [],
+   "note": "",
+   "frames": [
+    "perf_coda_04_f0.jpg",
+    "perf_coda_04_f1.jpg",
+    "perf_coda_04_f2.jpg",
+    "perf_coda_04_f3.jpg"
+   ]
+  },
+  {
+   "id": "perf_coda_05",
+   "file": "_render/clips_perf/perf_coda_05.mp4",
+   "section": "coda",
+   "section_zh": "尾聲（漸慢、下屬變格、延長和弦）",
+   "lead": "trumpet",
+   "instruments": [
+    "trumpet"
+   ],
+   "desc": "A trumpeter seen from behind holding a long last note, then slowly lowering the trumpet, a black silhouette against a dimming amber spotlight",
+   "desc_zh": "小號手背影吹完最後一音、放下小號",
+   "camera": "Static long lens.",
+   "duration": 11.542,
+   "head": 1.0,
+   "usable_sec": 10.54,
+   "music_start": 294.284,
+   "music_end": 303.458,
+   "music_sec": 9.174,
+   "seed": 17905,
+   "attempts": 1,
+   "gen_time_s": 485.3,
+   "size": [
+    1280,
+    400
+   ],
+   "quality": "ok",
+   "issues": [
+    "OCR: [mirror] PA"
+   ],
+   "note": "背光剪影，臉全黑；Haar 誤報在喇叭",
+   "frames": [
+    "perf_coda_05_f0.jpg",
+    "perf_coda_05_f1.jpg",
+    "perf_coda_05_f2.jpg",
+    "perf_coda_05_f3.jpg"
+   ]
+  },
+  {
+   "id": "perf_coda_06",
+   "file": "_render/clips_perf/perf_coda_06.mp4",
+   "section": "coda",
+   "section_zh": "尾聲（漸慢、下屬變格、延長和弦）",
+   "lead": "trumpet",
+   "instruments": [
+    "trumpet",
+    "piano",
+    "bass",
+    "drums"
+   ],
+   "desc": "Wide view of the small stage from the back of the dark club: the trio and drummer as faint silhouettes holding the final chord while the stage light slowly dims toward darkness",
+   "desc_zh": "遠景：最後延長和弦，舞台燈漸暗",
+   "camera": "Very slow pull-back, fading toward black.",
+   "duration": 11.542,
+   "head": 1.0,
+   "usable_sec": 10.54,
+   "music_start": 303.458,
+   "music_end": 312.633,
+   "music_sec": 9.174,
+   "seed": 18906,
+   "attempts": 2,
+   "gen_time_s": 490.6,
+   "size": [
+    1280,
+    400
+   ],
+   "quality": "ok",
+   "issues": [],
+   "note": "第 1 版有 EXIT 標誌（文字）→ 第 2 版無標誌，結尾淡入全黑",
+   "frames": [
+    "perf_coda_06_f0.jpg",
+    "perf_coda_06_f1.jpg",
+    "perf_coda_06_f2.jpg",
+    "perf_coda_06_f3.jpg"
+   ]
+  }
+ ]
+}

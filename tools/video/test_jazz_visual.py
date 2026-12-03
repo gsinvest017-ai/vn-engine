@@ -71,3 +71,80 @@ def test_verdict_priority():
 def test_ocr_hits_mirror_tag_not_counted():
     assert jv.ocr_hits([["[mirror] A", 0.9]]) == []
     assert jv.ocr_hits([["[mirror] EXIT", 0.9]]) == [["[mirror] EXIT", 0.9]]
+
+
+# ---------- 演奏畫面版（jazz_visual_perf.py） ----------
+import jazz_visual_perf as jp  # noqa: E402
+
+
+def test_perf_storyboard_follows_sections():
+    sb = jp.build_storyboard()
+    secs, total = jp.load_sections()
+    shots = sb["shots"]
+    assert 28 <= len(shots) <= 36
+    # 段落順序與 sections.json 一致，每段鏡頭首尾對齊段落秒數
+    assert [s["id"] for s in sb["sections"]] == [s["name"] for s in secs]
+    for sec in secs:
+        mine = [s for s in shots if s["section"] == sec["name"]]
+        assert mine, sec["name"]
+        assert abs(mine[0]["music_start"] - sec["start_s"]) < 0.01
+        assert abs(mine[-1]["music_end"] - sec["end_s"]) < 0.01
+        assert all(s["music_sec"] <= jp.USABLE_MAX for s in mine)
+    assert abs(shots[-1]["music_end"] - total) < 0.01
+    t = 0.0
+    for s in shots:
+        assert abs(s["music_start"] - t) < 0.01
+        t = s["music_end"]
+    ids = [s["id"] for s in shots]
+    assert len(set(ids)) == len(ids)
+    assert len({s["seed"] for s in shots}) == len(shots)
+    # 與氛圍版的 seed 區間不重疊
+    assert not {s["seed"] for s in shots} & {s["seed"] for s in jv.build_storyboard()["shots"]}
+
+
+def test_perf_n_shots_for():
+    assert jp.n_shots_for(9.31) == 1
+    assert jp.n_shots_for(10.4) == 1
+    assert jp.n_shots_for(10.5) == 2
+    assert jp.n_shots_for(55.05) == 6
+
+
+def test_perf_camera_follows_lead():
+    shots = jp.build_storyboard()["shots"]
+    for sec in ("head_ab", "head_a2", "return", "coda"):
+        assert any("trumpet" in s["instruments"] for s in shots if s["section"] == sec)
+    for sec in ("intro", "piano_solo", "interlude"):
+        mine = [s for s in shots if s["section"] == sec]
+        assert sum("piano" in s["instruments"] for s in mine) * 2 > len(mine)
+    theme2 = [s for s in shots if s["section"] == "theme2"]
+    assert sum("harmon" in s["instruments"] for s in theme2) >= 2
+    # 只有 theme2 用弱音器
+    assert all("harmon" not in s["instruments"] for s in shots if s["section"] != "theme2")
+
+
+def test_perf_prompt_guards():
+    for s in jp.build_storyboard()["shots"]:
+        p = s["prompt"]
+        assert "Never show any face" in p and "do not resemble any real person" in p
+        assert "no brand names" in p and "no logos" in p
+        assert jp.PEOPLE[s["people"]] in p
+        for ins in s["instruments"]:
+            assert jp.INSTRUMENT_GUARD[ins] in p
+        if "trumpet" in s["instruments"]:
+            assert "not a saxophone" in p
+        if "bass" in s["instruments"]:
+            assert "not an electric bass guitar" in p
+        if "drums" in s["instruments"]:
+            assert "not drumsticks" in p
+        assert "No music, no speech" in p
+
+
+def test_perf_composition_only_for_16x9():
+    p169 = jp.build_storyboard(1056, 608)["shots"][0]["prompt"]
+    pwide = jp.build_storyboard(1280, 400)["shots"][0]["prompt"]
+    assert jp.COMPOSITION in p169 and jp.COMPOSITION not in pwide
+
+
+def test_perf_outputs_do_not_touch_original():
+    assert jp.CLIPS != jv.CLIPS and jp.QC_DIR != jv.QC_DIR
+    assert jp.CLIPS.name == "clips_perf"
