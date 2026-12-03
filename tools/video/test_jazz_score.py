@@ -255,7 +255,8 @@ def test_score_matches_rendered_midi(built):
     for part in ("trumpet", "bass", "piano"):
         assert cmp[part]["match_rate"] == 1.0, (part, cmp[part])
         assert cmp[part]["within_half_beat"] >= 0.98, (part, cmp[part])
-    assert 0.05 < cmp["trumpet"]["median_humanize_offset_beats"] < 0.25      # 小號 lay-back 在 MIDI，不在譜上
+    # 人性化只在 MIDI、不在譜上；v2.1 起小號領奏，幾乎在拍上（v1 的 lay-back 約 0.11 拍）
+    assert -0.02 < cmp["trumpet"]["median_humanize_offset_beats"] < 0.06
 
 
 def test_music21_readback(built):
